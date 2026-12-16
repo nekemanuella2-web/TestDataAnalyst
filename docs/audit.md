@@ -29,7 +29,7 @@ La catégorie « Connexion » fait doublon avec « Problème de connexion », et
 
 7 notes de satisfaction valent 7 et 5 notes de facilité valent 0, alors que l'échelle va de 1 à 5.
 « Incertain » et « Ne sait pas » désignent la même réponse.
-La répartition des réponses par service et par région est très proche de celle des transactions, avec moins de 2 points d'écart. L'enquête ne semble donc pas déséquilibrée sur ces deux axes, même si on ne sait pas comment les répondants ont été choisis.
+La répartition des réponses par service et par région est très proche de celle des transactions, avec au plus 2 points d'écart. L'enquête ne semble donc pas déséquilibrée sur ces deux axes, même si on ne sait pas comment les répondants ont été choisis.
 
 ## Campagnes
 
