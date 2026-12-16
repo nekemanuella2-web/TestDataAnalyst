@@ -58,7 +58,7 @@ pip install -r requirements.txt
 
 ## Reproduction
 
-Depuis la racine du projet, lancer d'abord le nettoyage, puis le contrôle du modèle, le calcul des KPI et enfin le notebook d'exploration.
+Depuis la racine du projet, lancer d'abord le nettoyage, puis le contrôle du modèle, le calcul des KPI, puis les notebooks d'exploration et d'analyses.
 
 ```bash
 python src/nettoyage.py
@@ -66,11 +66,13 @@ python src/modele.py
 python src/kpi.py
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace exploration.ipynb
+jupyter nbconvert --to notebook --execute --inplace analyses.ipynb
 ```
 
 Le nettoyage écrit les tables propres dans data/processed et le journal dans docs/journal_transformations.csv.
 Le contrôle du modèle ajoute la table calendrier et écrit ses résultats dans outputs/modele.
 Le calcul des KPI écrit ses tables dans outputs/kpi, les fiches sont dans docs/fiches_kpi.md.
+Le notebook d'analyses écrit ses tables dans outputs/analyses et ses figures dans outputs/figures.
 
 ## Livrables
 
