@@ -58,7 +58,9 @@ pip install -r requirements.txt
 
 ## Reproduction
 
-_À compléter au fil des étapes._
+```bash
+python src/audit.py
+```
 
 ## Livrables
 

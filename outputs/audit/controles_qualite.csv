@@ -1,0 +1,40 @@
+﻿fichier;regle;lignes_en_ecart;commentaire
+transactions;doublons exacts;16;lignes strictement identiques
+transactions;même transaction_id avec un contenu différent;4;une des deux versions n'a pas de commune
+transactions;doublons métier (usager, service, date, canal);3;possibles resoumissions, à signaler sans supprimer
+transactions;canal écrit 'web' au lieu de 'Web';8;
+transactions;statut écrit 'Terminee' au lieu de 'Terminée';5;
+transactions;commune manquante;30;
+transactions;délai manquant sur transaction terminée;1;
+transactions;délai manquant sur transaction non terminée;351;environ un quart des rejets, abandons et en cours
+transactions;délai négatif;4;
+transactions;aucune tentative de soumission;3;une transaction suppose au moins une soumission
+transactions;soumission avant le lancement du service;14;service SVC07
+transactions;montant payé sur une transaction non terminée;257;paiement en amont possible
+transactions;commune de la transaction différente de celle de la structure;4181;la commune est celle de l'usager
+transactions;transaction traitée par une structure en travaux;72;
+transactions;transactions de décembre 2026, mois incomplet;7;données arrêtées au 1er décembre
+transactions;service, structure ou commune inconnus;0;
+structures;plus de postes numériques que d'agents;10;possible mais à signaler
+structures;commune inconnue;0;
+referentiel;commune du Golfe (Lomé) à plus de 50 km de Lomé;3;distance jugée non fiable
+connectivite;couverture 4G manquante;2;
+connectivite;débit manquant;2;
+connectivite;pourcentage hors de 0 à 100;0;
+connectivite;nombre d'années de mesure différentes;3;2024, 2025 et 2026
+tickets;commune 'COMMUNE_INCONNUE';5;
+tickets;catégorie 'Connexion' en double de 'Problème de connexion';10;
+tickets;priorité 'Urgente' en plus de 'Critique';5;
+tickets;délai de résolution négatif;5;valeur -5
+tickets;délai en heures égal au nombre de jours entre les dates;1218;la colonne semble être en jours
+tickets;clôture avant ouverture;0;
+tickets;ticket clôturé sans date de clôture;0;
+tickets;ticket en attente avec date de clôture;0;
+enquete;satisfaction hors de 1 à 5;7;valeur 7
+enquete;facilité hors de 1 à 5;5;valeur 0
+enquete;recommandation 'Incertain' en plus de 'Ne sait pas';6;
+enquete;commune manquante;22;
+campagnes;personnes touchées négatives;3;valeur -100
+campagnes;budget manquant;3;
+campagnes;plus d'interactions que de personnes touchées;3;mêmes lignes que les -100
+campagnes;plus d'inscriptions que d'interactions;0;
