@@ -5,12 +5,17 @@ import streamlit as st
 
 from calculs import charger, filtrer, kpi, taux_par, campagnes_valides, rapport
 
-st.set_page_config(page_title="Services publics numériques", layout="wide")
+st.set_page_config(page_title="Services publics numériques, Togo AI Lab", layout="wide")
 
-COULEURS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
-BLEU = "#257de0"
-ORANGE = "#f47230"
-GRIS = "#8c8c8c"
+# palette des rapports Togo AI Lab
+SARCELLE = "#0B4F4A"
+OR = "#F4B400"
+TURQUOISE = "#14877D"
+ORANGE = "#D9622B"
+VIOLET = "#7A4FA0"
+ENCRE = "#16302C"
+GRIS = "#8A9A97"
+COULEURS = [SARCELLE, OR, TURQUOISE, ORANGE, VIOLET]
 ORDRE_STATUTS = ["Terminée", "En cours", "Rejetée", "Abandonnée"]
 
 
@@ -19,11 +24,44 @@ def donnees():
     return charger()
 
 
+st.markdown(f"""<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+html, body, [class*="css"], div[data-testid="stMarkdownContainer"] {{ font-family: 'Poppins', sans-serif; }}
+.block-container {{ padding: 1.5rem 2.25rem 3rem; max-width: 100%; }}
+.bandeau {{ background: {SARCELLE}; border-bottom: 4px solid {OR}; border-radius: 10px; padding: 1.1rem 1.6rem; margin-bottom: 1.2rem; }}
+.bandeau .surtitre {{ color: {OR}; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }}
+.bandeau h1 {{ color: white; font-size: 1.8rem; font-weight: 700; margin: 0.2rem 0; padding: 0; }}
+.bandeau .periode {{ color: #D8E3E1; font-size: 0.85rem; }}
+.carte-kpi {{ background: white; border: 1px solid #D8E3E1; border-top: 4px solid {SARCELLE}; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; min-height: 120px; }}
+.carte-kpi .valeur {{ font-size: 1.7rem; font-weight: 700; }}
+.carte-kpi .libelle {{ color: {ENCRE}; font-size: 0.85rem; font-weight: 600; }}
+.carte-kpi .effectif {{ color: #5D726E; font-size: 0.75rem; }}
+.constats {{ background: white; border: 1px solid #D8E3E1; border-left: 5px solid {OR}; border-radius: 10px; padding: 0.9rem 1.3rem; margin: 0.5rem 0 1.2rem; }}
+.constats .titre {{ color: {SARCELLE}; font-weight: 700; margin-bottom: 0.3rem; }}
+.constats p {{ color: {ENCRE}; font-size: 0.9rem; margin: 0.25rem 0; }}
+.pied {{ color: #5D726E; font-size: 0.75rem; border-top: 1px solid #D8E3E1; margin-top: 2rem; padding-top: 0.6rem; }}
+</style>""", unsafe_allow_html=True)
+
+
 def mise_en_forme(fig, hauteur=380):
-    fig.update_layout(height=hauteur, margin=dict(l=10, r=10, t=50, b=10), plot_bgcolor="white", legend_title_text="")
+    fig.update_layout(height=hauteur, margin=dict(l=10, r=10, t=50, b=10), plot_bgcolor="white", paper_bgcolor="white",
+                      legend_title_text="", font=dict(family="Poppins, sans-serif", color=ENCRE), title_font=dict(color=SARCELLE, size=15),
+                      colorway=COULEURS)
     fig.update_xaxes(showgrid=False)
-    fig.update_yaxes(gridcolor="#e6e6e6")
+    fig.update_yaxes(gridcolor="#E6ECEA")
     return fig
+
+
+def carte_kpi(colonne, libelle, valeur, effectif, couleur=SARCELLE):
+    colonne.markdown(f"""<div class="carte-kpi" style="border-top-color:{couleur}">
+<div class="valeur" style="color:{couleur}">{valeur}</div>
+<div class="libelle">{libelle}</div>
+<div class="effectif">{effectif}</div></div>""", unsafe_allow_html=True)
+
+
+def constats(lignes):
+    texte = "".join(f"<p>{ligne}</p>" for ligne in lignes)
+    st.markdown(f"""<div class="constats"><div class="titre">Constats sur toute la période, sans filtre</div>{texte}</div>""", unsafe_allow_html=True)
 
 
 def nombre(valeur, decimales=1, unite=""):
@@ -42,7 +80,8 @@ tables = donnees()
 tous_les_mois = tables["calendrier"]["mois"].tolist()
 
 # filtres communs à toutes les vues
-st.sidebar.title("Services publics numériques")
+st.sidebar.markdown(f"<div style='color:{OR};font-weight:700;font-size:0.8rem;letter-spacing:0.06em'>TOGO AI LAB</div>"
+                    f"<div style='color:{SARCELLE};font-weight:700;font-size:1.2rem'>Services publics numériques</div>", unsafe_allow_html=True)
 vue = st.sidebar.radio("Vue", ["Vue exécutive", "Adoption et transactions", "Qualité de service", "Expérience et territoires", "Campagnes de sensibilisation"])
 st.sidebar.divider()
 debut, fin = st.sidebar.select_slider("Période", options=tous_les_mois, value=(tous_les_mois[0], tous_les_mois[-1]))
@@ -59,8 +98,8 @@ enquete = f["enquete"]
 campagnes = f["campagnes"]
 communes = f["communes"]
 
-st.title(vue)
-st.caption(f"Période {debut} à {fin}. Données fictives, à ne pas présenter comme des statistiques officielles.")
+st.markdown(f"""<div class="bandeau"><div class="surtitre">Togo AI Lab · Services publics numériques</div>
+<h1>{vue}</h1><div class="periode">Période {debut} à {fin} · données fictives, à ne pas présenter comme des statistiques officielles</div></div>""", unsafe_allow_html=True)
 
 if len(transactions) == 0:
     st.warning("Aucune transaction ne correspond aux filtres choisis.")
@@ -81,13 +120,19 @@ if vue == "Vue exécutive":
         "Taux de conversion des campagnes": (" %", 1, "campagnes"),
     }
     colonnes = st.columns(4) + st.columns(4)
-    for colonne, (nom, (valeur, n)) in zip(colonnes, valeurs.items()):
+    for i, (colonne, (nom, (valeur, n))) in enumerate(zip(colonnes, valeurs.items())):
         unite, decimales, base = unites[nom]
-        colonne.metric(nom, nombre(valeur, decimales, unite), border=True)
-        colonne.caption(f"n = {nombre(n, 0)} {base}")
+        carte_kpi(colonne, nom, nombre(valeur, decimales, unite), f"n = {nombre(n, 0)} {base}", COULEURS[i % 4])
+
+    constats([
+        "Huit démarches sur dix passent par un canal numérique, mais cette part ne progresse pas entre 2025 et 2026.",
+        "Seules 38 % des démarches terminées respectent leur délai cible. Le délai réel est d'environ quatre jours pour tous les services, ce sont les cibles à un jour qui sont hors d'atteinte.",
+        "Un ticket critique attend vingt jours, autant qu'un ticket de priorité faible.",
+        "Moins d'un usager sur deux est satisfait. La région Maritime est la seule nettement au-dessus de la moyenne.",
+    ])
 
     par_mois = transactions[transactions["mois_complet"]].groupby("mois").size().reset_index(name="transactions")
-    fig = px.line(par_mois, x="mois", y="transactions", markers=True, color_discrete_sequence=[BLEU],
+    fig = px.line(par_mois, x="mois", y="transactions", markers=True, color_discrete_sequence=[SARCELLE],
                   title=f"Transactions par mois, mois complets, n = {nombre(par_mois['transactions'].sum(), 0)}")
     fig.update_yaxes(rangemode="tozero")
     st.plotly_chart(mise_en_forme(fig), width="stretch")
@@ -131,7 +176,7 @@ elif vue == "Adoption et transactions":
     gauche, droite = st.columns(2)
 
     par_mois = transactions[transactions["mois_complet"]].groupby("mois").size().reset_index(name="transactions")
-    fig = px.bar(par_mois, x="mois", y="transactions", color_discrete_sequence=[BLEU],
+    fig = px.bar(par_mois, x="mois", y="transactions", color_discrete_sequence=[SARCELLE],
                  title=f"Transactions par mois, mois complets, n = {nombre(par_mois['transactions'].sum(), 0)}")
     gauche.plotly_chart(mise_en_forme(fig), width="stretch")
 
@@ -139,14 +184,14 @@ elif vue == "Adoption et transactions":
     complets = transactions[transactions["mois_complet"] & (transactions["trimestre"] != "2026-T4")]
     par_trimestre = complets.groupby("trimestre")["canal_numerique"].agg(["sum", "count"]).reset_index()
     par_trimestre["part"] = 100 * par_trimestre["sum"] / par_trimestre["count"]
-    fig = px.line(par_trimestre, x="trimestre", y="part", markers=True, color_discrete_sequence=[BLEU],
+    fig = px.line(par_trimestre, x="trimestre", y="part", markers=True, color_discrete_sequence=[SARCELLE],
                   title=f"Part des canaux numériques par trimestre (%), n = {nombre(par_trimestre['count'].sum(), 0)}")
     fig.update_yaxes(range=[0, 100], title="%")
     droite.plotly_chart(mise_en_forme(fig), width="stretch")
 
     gauche, droite = st.columns(2)
     par_service = transactions.groupby("nom_service").size().reset_index(name="transactions").sort_values("transactions")
-    fig = px.bar(par_service, x="transactions", y="nom_service", orientation="h", color_discrete_sequence=[BLEU],
+    fig = px.bar(par_service, x="transactions", y="nom_service", orientation="h", color_discrete_sequence=[SARCELLE],
                  title=f"Transactions par service, n = {nombre(len(transactions), 0)}")
     fig.update_yaxes(title="")
     gauche.plotly_chart(mise_en_forme(fig, 450), width="stretch")
@@ -163,11 +208,18 @@ elif vue == "Adoption et transactions":
     par_region = transactions[transactions["region"] != "Non renseigné"].groupby("region").size().to_frame("transactions")
     par_region["pour_100000"] = 100000 * par_region["transactions"] / population.reindex(par_region.index)
     par_region = par_region.reset_index().sort_values("pour_100000")
-    fig = px.bar(par_region, x="pour_100000", y="region", orientation="h", color_discrete_sequence=[BLEU],
+    fig = px.bar(par_region, x="pour_100000", y="region", orientation="h", color_discrete_sequence=[SARCELLE],
                  title=f"Transactions pour 100 000 habitants par région, n = {nombre(par_region['transactions'].sum(), 0)}")
     fig.update_xaxes(title="transactions pour 100 000 habitants")
     fig.update_yaxes(title="")
     st.plotly_chart(mise_en_forme(fig, 320), width="stretch")
+
+    constats([
+        "La part du numérique est stable, 77,5 % en 2025 et 78,5 % en 2026, sans écart réel.",
+        "Le Web arrive en tête devant le Mobile. Le guichet assisté garde encore une démarche sur cinq.",
+        "L'usage est réparti presque également entre les douze services.",
+        "Le nombre de transactions par commune ne suit pas la population, la comparaison entre régions est donc à lire avec prudence.",
+    ])
 
     definitions("""Les canaux numériques sont le Web, le Mobile et l'USSD. Le guichet assisté est le seul canal non numérique.
 Les courbes ne gardent que les mois complets, décembre 2026 et le dernier trimestre 2026 en sont retirés.
@@ -190,14 +242,14 @@ elif vue == "Qualité de service":
         fig.add_trace(go.Scatter(x=[ligne["cible"], ligne["reel"]], y=[ligne["nom_service"]] * 2, mode="lines",
                                  line=dict(color="#cfcfcf", width=3), showlegend=False, hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=delais["cible"], y=delais["nom_service"], mode="markers", name="délai cible", marker=dict(color=ORANGE, size=11)))
-    fig.add_trace(go.Scatter(x=delais["reel"], y=delais["nom_service"], mode="markers", name="délai médian réel", marker=dict(color=BLEU, size=11)))
+    fig.add_trace(go.Scatter(x=delais["reel"], y=delais["nom_service"], mode="markers", name="délai médian réel", marker=dict(color=SARCELLE, size=11)))
     fig.update_layout(title=f"Délai cible et délai réel par service (jours), n = {nombre(len(terminees), 0)}")
     fig.update_xaxes(title="jours")
     gauche.plotly_chart(mise_en_forme(fig, 450), width="stretch")
 
     respect, taux_global = taux_par(transactions, "nom_service", "delai_cible_respecte")
     respect = respect.sort_values("taux")
-    fig = px.bar(respect, x="taux", y="nom_service", orientation="h", color_discrete_sequence=[BLEU],
+    fig = px.bar(respect, x="taux", y="nom_service", orientation="h", color_discrete_sequence=[SARCELLE],
                  title=f"Respect du délai cible par service (%), global {nombre(taux_global, 1, ' %')}")
     fig.update_xaxes(title="%", range=[0, 100])
     fig.update_yaxes(title="")
@@ -208,7 +260,7 @@ elif vue == "Qualité de service":
     structures["couleur"] = structures["ecart"].replace({"en dessous": "nettement en dessous", "au-dessus": "nettement au-dessus", "": "écart non significatif"})
     fig = px.scatter(structures, x="taux", y="structure_id", color="couleur", error_x=structures["ic_haut"] - structures["taux"],
                      error_x_minus=structures["taux"] - structures["ic_bas"],
-                     color_discrete_map={"nettement en dessous": ORANGE, "nettement au-dessus": BLEU, "écart non significatif": GRIS},
+                     color_discrete_map={"nettement en dessous": ORANGE, "nettement au-dessus": SARCELLE, "écart non significatif": GRIS},
                      title=f"Aboutissement par structure avec intervalle à 95 %, global {nombre(taux_global, 1, ' %')}")
     fig.add_vline(x=taux_global, line_dash="dash", line_color="black")
     fig.update_xaxes(title="% de transactions terminées")
@@ -218,25 +270,32 @@ elif vue == "Qualité de service":
     gauche, droite = st.columns(2)
     issues = transactions.groupby("nom_service")[["est_rejetee", "est_abandonnee"]].mean().mul(100).reset_index()
     issues = issues.rename(columns={"est_rejetee": "rejet", "est_abandonnee": "abandon"}).melt(id_vars="nom_service", var_name="issue", value_name="taux")
-    fig = px.bar(issues, x="taux", y="nom_service", color="issue", barmode="group", orientation="h", color_discrete_sequence=[ORANGE, BLEU],
+    fig = px.bar(issues, x="taux", y="nom_service", color="issue", barmode="group", orientation="h", color_discrete_sequence=[ORANGE, SARCELLE],
                  title=f"Rejets et abandons par service (%), n = {nombre(len(transactions), 0)}")
     fig.update_xaxes(title="%")
     fig.update_yaxes(title="")
     gauche.plotly_chart(mise_en_forme(fig, 500), width="stretch")
 
     categories = tickets.groupby("categorie_ticket").size().reset_index(name="tickets").sort_values("tickets")
-    fig = px.bar(categories, x="tickets", y="categorie_ticket", orientation="h", color_discrete_sequence=[BLEU],
+    fig = px.bar(categories, x="tickets", y="categorie_ticket", orientation="h", color_discrete_sequence=[SARCELLE],
                  title=f"Tickets par catégorie, n = {nombre(len(tickets), 0)}")
     fig.update_yaxes(title="")
     droite.plotly_chart(mise_en_forme(fig, 500), width="stretch")
 
     clotures = tickets[tickets["est_cloture"] & tickets["priorite"].isin(["Critique", "Haute", "Moyenne", "Faible"])]
-    fig = px.box(clotures, x="priorite", y="delai_resolution_jours", points=False, color_discrete_sequence=[BLEU],
+    fig = px.box(clotures, x="priorite", y="delai_resolution_jours", points=False, color_discrete_sequence=[SARCELLE],
                  category_orders={"priorite": ["Critique", "Haute", "Moyenne", "Faible"]},
                  title=f"Délai de résolution des tickets par priorité (jours), n = {nombre(len(clotures), 0)}")
     fig.update_xaxes(title="")
     fig.update_yaxes(title="jours")
     st.plotly_chart(mise_en_forme(fig), width="stretch")
+
+    constats([
+        "Le délai réel médian est de quatre jours pour onze services sur douze, alors que les cibles vont de un à sept jours.",
+        "Les quatre services avec une cible à un jour la respectent dans 13 à 19 % des cas seulement.",
+        "Les structures STR014 et STR035 terminent à peine une démarche sur deux, contre 65,6 % en moyenne.",
+        "La priorité d'un ticket ne change pas son délai de résolution, environ trois semaines.",
+    ])
 
     definitions("""Le respect du délai cible ne porte que sur les transactions terminées dont le délai est connu. Le délai réel est d'environ quatre jours pour tous les services, l'écart vient donc surtout de la cible.
 Le motif d'un rejet et l'étape d'un abandon ne sont pas connus.
@@ -251,7 +310,7 @@ elif vue == "Expérience et territoires":
         resultat, taux_global = taux_par(enquete, groupe, "est_satisfait")
         resultat = resultat[resultat[groupe] != "Non renseigné"].sort_values("taux")
         fig = px.scatter(resultat, x="taux", y=groupe, error_x=resultat["ic_haut"] - resultat["taux"],
-                         error_x_minus=resultat["taux"] - resultat["ic_bas"], color_discrete_sequence=[BLEU],
+                         error_x_minus=resultat["taux"] - resultat["ic_bas"], color_discrete_sequence=[SARCELLE],
                          title=f"Satisfaction par {titre} avec intervalle à 95 %, n = {nombre(resultat['n'].sum(), 0)}")
         fig.add_vline(x=taux_global, line_dash="dash", line_color="black")
         fig.update_traces(marker=dict(size=11))
@@ -262,7 +321,7 @@ elif vue == "Expérience et territoires":
     resultat, taux_global = taux_par(enquete, "nom_service", "est_satisfait")
     resultat = resultat.sort_values("taux")
     fig = px.scatter(resultat, x="taux", y="nom_service", error_x=resultat["ic_haut"] - resultat["taux"],
-                     error_x_minus=resultat["taux"] - resultat["ic_bas"], color_discrete_sequence=[BLEU],
+                     error_x_minus=resultat["taux"] - resultat["ic_bas"], color_discrete_sequence=[SARCELLE],
                      title=f"Satisfaction par service avec intervalle à 95 %, n = {nombre(resultat['n'].sum(), 0)}")
     fig.add_vline(x=taux_global, line_dash="dash", line_color="black")
     fig.update_traces(marker=dict(size=11))
@@ -302,6 +361,13 @@ elif vue == "Expérience et territoires":
     st.subheader("Synthèse par région")
     st.dataframe(pd.DataFrame(lignes), hide_index=True, width="stretch")
 
+    constats([
+        "43 % des répondants sont satisfaits. La région Maritime atteint 54 %, les autres restent entre 38 et 43 %.",
+        "Les services et les tranches d'âge ne montrent pas de différence réelle.",
+        "La facilité d'utilisation est le facteur le plus lié à la satisfaction.",
+        "La connectivité n'est pas liée à l'usage, mais les communes mieux connectées ont un peu moins de tickets.",
+    ])
+
     definitions("""Un usager est satisfait quand il donne 4 ou 5 sur 5. Les notes hors de l'échelle 1 à 5 sont exclues.
 L'enquête n'est pas un tirage au hasard et ne peut pas être reliée aux transactions. Avec environ 12 réponses par commune, la satisfaction se lit par région, service ou âge, pas par commune.
 La connectivité a été mesurée une seule fois par commune, en 2024, 2025 ou 2026. Le lien avec les tickets est une association faible, pas une cause.
@@ -316,10 +382,10 @@ elif vue == "Campagnes de sensibilisation":
     exclues = len(campagnes) - len(valides)
 
     colonnes = st.columns(4)
-    colonnes[0].metric("Campagnes valides", nombre(len(valides), 0), border=True)
-    colonnes[1].metric("Personnes touchées", nombre(valides["personnes_touchees"].sum(), 0), border=True)
-    colonnes[2].metric("Conversion", nombre(rapport(valides["clics_ou_inscriptions"].sum(), valides["personnes_touchees"].sum()), 1, " %"), border=True)
-    colonnes[3].metric("Coût par inscription", nombre(rapport(valides["budget_fcfa"].sum(), valides["clics_ou_inscriptions"].sum(), 1), 0, " FCFA"), border=True)
+    carte_kpi(colonnes[0], "Campagnes valides", nombre(len(valides), 0), f"{exclues} exclue(s)", SARCELLE)
+    carte_kpi(colonnes[1], "Personnes touchées", nombre(valides["personnes_touchees"].sum(), 0), "somme des campagnes valides", OR)
+    carte_kpi(colonnes[2], "Conversion", nombre(rapport(valides["clics_ou_inscriptions"].sum(), valides["personnes_touchees"].sum()), 1, " %"), "clics ou inscriptions / personnes touchées", TURQUOISE)
+    carte_kpi(colonnes[3], "Coût par inscription", nombre(rapport(valides["budget_fcfa"].sum(), valides["clics_ou_inscriptions"].sum(), 1), 0, " FCFA"), "budget / clics ou inscriptions", ORANGE)
 
     for groupe, titre in [("canal_diffusion", "canal de diffusion"), ("theme", "thème")]:
         resultat = valides.groupby(groupe)[["budget_fcfa", "personnes_touchees", "clics_ou_inscriptions"]].sum()
@@ -330,11 +396,11 @@ elif vue == "Campagnes de sensibilisation":
 
         gauche, milieu, droite = st.columns(3)
         fig = px.bar(resultat.sort_values("personnes_touchees"), x="personnes_touchees", y=groupe, orientation="h",
-                     color_discrete_sequence=[BLEU], title=f"Personnes touchées par {titre}")
+                     color_discrete_sequence=[SARCELLE], title=f"Personnes touchées par {titre}")
         fig.update_yaxes(title="")
         gauche.plotly_chart(mise_en_forme(fig), width="stretch")
         fig = px.bar(resultat.sort_values("conversion"), x="conversion", y=groupe, orientation="h",
-                     color_discrete_sequence=[BLEU], title=f"Conversion par {titre} (%)")
+                     color_discrete_sequence=[SARCELLE], title=f"Conversion par {titre} (%)")
         fig.update_yaxes(title="")
         fig.update_xaxes(title="%")
         milieu.plotly_chart(mise_en_forme(fig), width="stretch")
@@ -349,6 +415,15 @@ elif vue == "Campagnes de sensibilisation":
         st.dataframe(campagnes[~campagnes.index.isin(valides.index)][["campagne_id", "date_debut", "region", "canal_diffusion", "theme", "budget_fcfa", "personnes_touchees"]],
                      hide_index=True, width="stretch")
 
+    constats([
+        "Les campagnes convertissent 8,3 % des personnes touchées.",
+        "Le thème Accompagnement usagers convertit le mieux, 11,1 %, et le paiement en ligne le moins, 6,6 %.",
+        "La radio est le canal le plus cher, environ 3 400 FCFA par inscription contre 2 300 FCFA pour le SMS, le terrain et la télévision.",
+        "La hausse des transactions après une campagne n'est pas significative, on ne peut pas conclure à un effet.",
+    ])
+
     definitions("""La conversion est la somme des clics ou inscriptions divisée par la somme des personnes touchées. Le coût par inscription est la somme des budgets divisée par la somme des clics ou inscriptions. Ce ne sont pas des moyennes de taux par campagne.
 Les campagnes sans budget ou avec un nombre de personnes touchées invalide sont exclues des deux côtés du calcul.
 La colonne de conversion mélange clics et inscriptions. Une conversion ne prouve pas que la campagne a fait augmenter l'usage, faute de groupe de comparaison.""")
+
+st.markdown("""<div class="pied">Togo AI Lab · Test Data Analyst 2026 · réalisé par NEKE Manuella Yayra Adjogan · données fictives, janvier 2025 à décembre 2026</div>""", unsafe_allow_html=True)
