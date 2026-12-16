@@ -1,0 +1,17 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Fichiers d'outils locaux (extension VS Code, non liés au projet)
+.github/modernize/
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+~$*
