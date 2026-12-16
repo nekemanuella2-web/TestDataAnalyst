@@ -1,7 +1,9 @@
+import os
 import pandas as pd
 
 RAW = "data/raw/"
 OUT = "data/processed/"
+os.makedirs(OUT, exist_ok=True)
 
 journal = []
 
