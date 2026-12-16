@@ -6,41 +6,45 @@ from calculs import charger, filtrer, kpi, taux_par, campagnes_valides, rapport
 
 st.set_page_config(page_title="Services publics numériques, Togo AI Lab", layout="wide")
 
-# palette des rapports Togo AI Lab, nuances de sarcelle avec une touche d'or
-FOND = "#F3F6F5"
+# palette claire, vert principal, citron en second, rouge pour les alertes
+FOND = "#F4F5F4"
 FOND_CARTE = "#FFFFFF"
-BORDURE = "#D8E3E1"
-PRINCIPAL = "#0B4F4A"
-ACCENT = "#F4B400"
-SECONDAIRE = "#3E9C92"
-CLAIR = "#A8D5CE"
-ALERTE = "#D9622B"
-TEXTE = "#16302C"
-GRIS = "#8A9A97"
+BORDURE = "#E6E8E6"
+PRINCIPAL = "#1DB954"
+ACCENT = "#111111"
+SECONDAIRE = "#1DB954"
+CLAIR = "#C6E14B"
+ALERTE = "#E5484D"
+TEXTE = "#111111"
+GRIS = "#8A8F8C"
 VUES = ["Vue exécutive", "Adoption", "Qualité de service", "Expérience et territoires", "Campagnes", "Recommandations", "Méthodologie"]
 
 # mise en forme générale, les doubles accolades sont nécessaires dans une f-string
 st.markdown(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
-html, body, [class*="css"], div[data-testid="stMarkdownContainer"] {{ font-family: 'Poppins', sans-serif; }}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+html, body, [class*="css"], div[data-testid="stMarkdownContainer"] {{ font-family: 'Inter', sans-serif; }}
 .block-container {{ padding: 1rem 2.25rem 3rem; max-width: 100%; }}
 header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
 div[data-testid="stToolbar"], div[data-testid="stDecoration"] {{ display: none; }}
-.bandeau {{ background: {PRINCIPAL}; border-bottom: 4px solid {ACCENT}; border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 0.8rem; }}
-.bandeau .surtitre {{ color: {ACCENT}; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }}
-.bandeau h1 {{ color: white; font-size: 1.7rem; margin: 0.2rem 0; padding: 0; }}
-.bandeau .periode {{ color: #5D726E; font-size: 0.85rem; }}
-div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] {{ background: {PRINCIPAL} !important; border-color: {PRINCIPAL} !important; }}
-div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] p {{ color: white !important; }}
-.carte {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-top: 4px solid {PRINCIPAL}; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; }}
-.carte .valeur {{ font-size: 1.6rem; font-weight: 700; }}
-.carte .libelle {{ color: {TEXTE}; font-size: 0.85rem; font-weight: 600; }}
-.carte .effectif {{ color: #5D726E; font-size: 0.75rem; }}
-.constat {{ background: #E0EFEA; border-left: 4px solid {PRINCIPAL}; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 1.2rem; font-size: 0.88rem; }}
-.precision {{ background: #FFF6DB; border-left: 4px solid {ACCENT}; border-radius: 8px; padding: 0.6rem 1rem; margin-top: 1rem; font-size: 0.85rem; }}
-.priorite {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-left: 6px solid {PRINCIPAL}; border-radius: 10px; padding: 0.8rem 1.2rem; margin-bottom: 0.8rem; }}
-.priorite p {{ font-size: 0.88rem; margin: 0.2rem 0; }}
-.pied {{ color: #5D726E; font-size: 0.75rem; border-top: 1px solid {BORDURE}; margin-top: 2rem; padding-top: 0.6rem; }}
+.bandeau {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-radius: 14px; padding: 0.9rem 1.4rem; margin-bottom: 0.8rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }}
+.bandeau .surtitre {{ color: {GRIS}; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }}
+.bandeau h1 {{ color: {TEXTE}; font-size: 1.5rem; font-weight: 700; margin: 0.2rem 0; padding: 0; }}
+.bandeau .periode {{ color: {GRIS}; font-size: 0.8rem; }}
+div[data-testid="stButtonGroup"] button {{ background: transparent !important; border: none !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; }}
+div[data-testid="stButtonGroup"] button p {{ color: {GRIS} !important; font-weight: 500; }}
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] {{ border-bottom: 2px solid {TEXTE} !important; }}
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] p {{ color: {TEXTE} !important; font-weight: 600; }}
+.carte {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-radius: 14px; padding: 0.9rem 1.1rem; margin-bottom: 0.8rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }}
+.carte .libelle {{ color: {GRIS}; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }}
+.carte .valeur {{ color: {TEXTE}; font-size: 1.5rem; font-weight: 700; margin: 0.2rem 0; }}
+.carte .effectif {{ color: {GRIS}; font-size: 0.72rem; }}
+.carte .jauge {{ background: {BORDURE}; height: 6px; border-radius: 3px; margin: 0.4rem 0; }}
+.carte .jauge div {{ background: {PRINCIPAL}; height: 6px; border-radius: 3px; }}
+.constat {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-radius: 10px; padding: 0.6rem 1rem; margin-bottom: 1.2rem; font-size: 0.85rem; }}
+.precision {{ background: #FAFAFA; border: 1px solid {BORDURE}; border-radius: 10px; padding: 0.6rem 1rem; margin-top: 1rem; font-size: 0.82rem; color: #444; }}
+.priorite {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-radius: 14px; padding: 0.9rem 1.2rem; margin-bottom: 0.8rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }}
+.priorite p {{ font-size: 0.86rem; margin: 0.2rem 0; }}
+.pied {{ color: {GRIS}; font-size: 0.75rem; border-top: 1px solid {BORDURE}; margin-top: 2rem; padding-top: 0.6rem; }}
 </style>""", unsafe_allow_html=True)
 
 
@@ -57,19 +61,22 @@ def nombre(valeur, decimales=1, unite=""):
     return f"{valeur:,.{decimales}f}".replace(",", " ").replace(".", ",") + unite
 
 
-# carte KPI, la couleur sert au chiffre et au filet du haut
-def carte(zone, libelle, valeur, effectif, couleur=PRINCIPAL):
-    zone.markdown(f"""<div class="carte" style="border-top-color:{couleur}"><div class="valeur" style="color:{couleur}">{valeur}</div>
-<div class="libelle">{libelle}</div><div class="effectif">{effectif}</div></div>""", unsafe_allow_html=True)
+# carte KPI, une jauge verte s'affiche sous les taux
+def carte(zone, libelle, valeur, effectif, pourcentage=None):
+    jauge = ""
+    if pourcentage is not None and not pd.isna(pourcentage):
+        jauge = f'<div class="jauge"><div style="width:{min(pourcentage, 100):.0f}%"></div></div>'
+    zone.markdown(f"""<div class="carte"><div class="libelle">{libelle}</div><div class="valeur">{valeur}</div>
+{jauge}<div class="effectif">{effectif}</div></div>""", unsafe_allow_html=True)
 
 
 # chaque graphique est suivi de son constat
 def graphique(fig, constat, hauteur=380, zone=st):
     # fond transparent pour que le graphique prenne la couleur de la page
     fig.update_layout(height=hauteur, margin=dict(l=10, r=10, t=50, b=10), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-                      legend_title_text="", font=dict(family="Poppins, sans-serif", color=TEXTE), title_font=dict(color=PRINCIPAL, size=15))
-    fig.update_xaxes(gridcolor=BORDURE, zerolinecolor=BORDURE)
-    fig.update_yaxes(gridcolor=BORDURE, zerolinecolor=BORDURE)
+                      legend_title_text="", bargap=0.45, font=dict(family="Inter, sans-serif", color=TEXTE), title_font=dict(color=TEXTE, size=15))
+    fig.update_xaxes(gridcolor="#F0F1F0", zerolinecolor=BORDURE, linecolor=BORDURE)
+    fig.update_yaxes(gridcolor="#F0F1F0", zerolinecolor=BORDURE, linecolor=BORDURE)
     zone.plotly_chart(fig, width="stretch")
     zone.markdown(f'<div class="constat"><strong>Constat.</strong> {constat}</div>', unsafe_allow_html=True)
 
@@ -89,7 +96,7 @@ tables = donnees()
 tous_les_mois = tables["calendrier"]["mois"].tolist()
 
 # filtres, changer de version remet tous les filtres à leur valeur par défaut
-st.sidebar.markdown(f"<b style='color:#B8860B'>TOGO AI LAB</b><br><b style='color:{PRINCIPAL};font-size:1.2rem'>Services publics numériques</b>", unsafe_allow_html=True)
+st.sidebar.markdown(f"<b style='color:{GRIS};font-size:0.75rem'>TOGO AI LAB</b><br><b style='color:{TEXTE};font-size:1.2rem'>Services publics numériques</b>", unsafe_allow_html=True)
 version = st.session_state.get("version_filtres", 0)
 debut, fin = st.sidebar.select_slider("Période", options=tous_les_mois, value=(tous_les_mois[0], tous_les_mois[-1]), key=f"periode_{version}")
 regions = st.sidebar.multiselect("Région", sorted(tables["transactions"]["region"].unique()), placeholder="Toutes", key=f"regions_{version}")
@@ -134,10 +141,10 @@ if vue == "Vue exécutive":
     colonnes = st.columns(4) + st.columns(4)
     for i, (nom, (valeur, n)) in enumerate(valeurs.items()):
         unite, decimales, base = formats[nom]
-        carte(colonnes[i], nom, nombre(valeur, decimales, unite), f"n = {nombre(n, 0)} {base}")
+        carte(colonnes[i], nom, nombre(valeur, decimales, unite), f"n = {nombre(n, 0)} {base}", valeur if unite == " %" else None)
 
     par_mois = transactions[transactions["mois_complet"]].groupby("mois").size().reset_index(name="transactions")
-    fig = px.line(par_mois, x="mois", y="transactions", markers=True, color_discrete_sequence=[PRINCIPAL],
+    fig = px.area(par_mois, x="mois", y="transactions", markers=True, color_discrete_sequence=[PRINCIPAL],
                   title=f"Transactions par mois, mois complets, n = {nombre(par_mois['transactions'].sum(), 0)}")
     fig.update_yaxes(rangemode="tozero")
     graphique(fig, f"En moyenne {nombre(par_mois['transactions'].mean(), 0)} transactions par mois, sans tendance nette.")
@@ -172,7 +179,7 @@ elif vue == "Adoption":
     # le dernier trimestre 2026 est incomplet, on le retire
     complets = transactions[transactions["mois_complet"] & (transactions["trimestre"] != "2026-T4")]
     par_trimestre = complets.groupby("trimestre")["canal_numerique"].mean().mul(100).reset_index(name="part")
-    fig = px.line(par_trimestre, x="trimestre", y="part", markers=True, color_discrete_sequence=[PRINCIPAL],
+    fig = px.area(par_trimestre, x="trimestre", y="part", markers=True, color_discrete_sequence=[PRINCIPAL],
                   title=f"Part des canaux numériques par trimestre (%), n = {nombre(len(complets), 0)}")
     fig.update_yaxes(range=[0, 100], title="%")
     graphique(fig, f"La part du numérique reste entre {nombre(par_trimestre['part'].min(), 0)} et {nombre(par_trimestre['part'].max(), 0, ' %')}. "
@@ -210,7 +217,7 @@ elif vue == "Qualité de service":
     fig = px.bar(structures, x="taux", y="structure_id", orientation="h", color="groupe", text_auto=".1f",
                  color_discrete_map={"nettement en dessous": ALERTE, "dans la norme": SECONDAIRE}, hover_data=["n", "ic_bas", "ic_haut"],
                  title=f"Les dix structures qui terminent le moins de démarches (%), moyenne {nombre(taux_global, 1, ' %')}")
-    fig.add_vline(x=taux_global, line_dash="dash", line_color=ACCENT)
+    fig.add_vline(x=taux_global, line_dash="dot", line_color=ACCENT)
     fig.update_xaxes(title="%")
     fig.update_yaxes(title="")
     faibles = structures[structures["ecart"] == "en dessous"]["structure_id"].tolist()
@@ -238,7 +245,7 @@ elif vue == "Expérience et territoires":
     resultat = resultat[resultat["region"] != "Non renseigné"].sort_values("taux")
     fig = px.bar(resultat, x="taux", y="region", orientation="h", text_auto=".1f", color_discrete_sequence=[SECONDAIRE],
                  hover_data=["n", "ic_bas", "ic_haut"], title=f"Usagers satisfaits par région (%), n = {nombre(resultat['n'].sum(), 0)}")
-    fig.add_vline(x=taux_global, line_dash="dash", line_color=ACCENT)
+    fig.add_vline(x=taux_global, line_dash="dot", line_color=ACCENT)
     fig.update_xaxes(title="%")
     fig.update_yaxes(title="")
     hauts = resultat[resultat["ecart"] == "au-dessus"]["region"].tolist()
@@ -343,8 +350,8 @@ elif vue == "Recommandations":
     ]
     # une carte par priorité
     for i, (titre, pilote, base, action, cible) in enumerate(priorites, 1):
-        st.markdown(f"""<div class="priorite"><b style="color:{PRINCIPAL}">Priorité {i} · {titre}</b>
-<p style="color:#5D726E">Pilote · {pilote}</p><p><b>Constat.</b> {base}</p><p><b>Action.</b> {action}</p><p><b>Cible proposée.</b> {cible}</p></div>""",
+        st.markdown(f"""<div class="priorite"><b style="color:{TEXTE}">Priorité {i} · {titre}</b>
+<p style="color:#8A8F8C">Pilote · {pilote}</p><p><b>Constat.</b> {base}</p><p><b>Action.</b> {action}</p><p><b>Cible proposée.</b> {cible}</p></div>""",
                     unsafe_allow_html=True)
     precision("Ces recommandations s'appuient sur des associations observées dans des données fictives, pas sur des causes prouvées.",
               "notebooks/analyses.ipynb.")
