@@ -87,11 +87,7 @@ La commande python dashboard/controle.py vérifie que, sans filtre, les KPI du t
 
 ## Présentation
 
-```bash
-python src/presentation.py
-```
-
-Le script construit presentation/restitution.pptx, sept diapositives au format 16:9, et ses figures dans presentation/figures. Tous les chiffres sont lus dans outputs/kpi, outputs/analyses et data/processed, il faut donc lancer les étapes précédentes avant.
+La restitution est dans presentation/restitution.pptx, sept diapositives au format 16:9. Ses figures sont dans presentation/figures.
 
 ## Livrables
 
