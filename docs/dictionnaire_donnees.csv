@@ -1,0 +1,114 @@
+table;variable;type;unite;description;origine
+services;service_id;texte;;identifiant du service;catalogue_services_numeriques
+services;nom_service;texte;;nom du service;catalogue_services_numeriques
+services;domaine;texte;;domaine administratif;catalogue_services_numeriques
+services;type_service;texte;;type de démarche;catalogue_services_numeriques
+services;delai_cible_jours;entier;jours;délai de traitement visé;catalogue_services_numeriques
+services;disponible_mobile;booléen;;service accessible sur mobile;catalogue_services_numeriques, Oui/Non converti
+services;date_lancement;date;;date de mise en ligne;catalogue_services_numeriques
+services;niveau_priorite;texte;;Critique, Élevé ou Standard;catalogue_services_numeriques
+communes;commune_id;texte;;identifiant de la commune;referentiel_territorial
+communes;commune;texte;;nom de la commune;referentiel_territorial
+communes;prefecture;texte;;préfecture;referentiel_territorial
+communes;region;texte;;région;referentiel_territorial
+communes;population_estimee;entier;habitants;population estimée;referentiel_territorial
+communes;taux_urbanisation_pct;décimal;%;part de population urbaine;referentiel_territorial
+communes;couverture_4g_pct;décimal;%;couverture 4G;couverture_connectivite
+communes;couverture_internet_fixe_pct;décimal;%;couverture internet fixe;couverture_connectivite
+communes;debit_median_mbps;décimal;Mbps;débit médian;couverture_connectivite
+communes;indice_accessibilite_numerique;décimal;0 à 100;indice d'accessibilité numérique;couverture_connectivite
+communes;annee_mesure;entier;;année de la mesure de connectivité;couverture_connectivite
+communes;indice_douteux;booléen;;indice à 0 malgré une couverture 4G;calculé
+communes;tranche_connectivite;texte;;faible, moyenne ou forte selon les terciles de l'indice;calculé
+structures;structure_id;texte;;identifiant de la structure;structures_publiques
+structures;nom_structure;texte;;nom de la structure;structures_publiques
+structures;type_structure;texte;;Mairie, Préfecture, Direction régionale ou Centre de services;structures_publiques
+structures;commune_id;texte;;commune d'implantation;structures_publiques
+structures;effectif_total;entier;agents;nombre d'agents;structures_publiques
+structures;postes_numeriques;entier;postes;nombre de postes informatiques;structures_publiques
+structures;statut;texte;;Opérationnelle, Partiellement opérationnelle ou En travaux;structures_publiques
+structures;date_mise_service;date;;date de mise en service;structures_publiques
+structures;postes_par_agent;décimal;;postes numériques divisés par l'effectif;calculé
+structures;postes_superieurs_effectif;booléen;;plus de postes que d'agents;calculé
+transactions;transaction_id;texte;;identifiant de la transaction, unique après nettoyage;transactions_usagers
+transactions;date_soumission;date;;date de soumission;transactions_usagers
+transactions;usager_id;texte;;identifiant usager, non fiable pour relier les fichiers;transactions_usagers
+transactions;service_id;texte;;service demandé;transactions_usagers
+transactions;commune_id;texte;;commune de l'usager, vide si non renseignée;transactions_usagers
+transactions;structure_id;texte;;structure qui traite la demande;transactions_usagers
+transactions;canal;texte;;Web, Mobile, USSD ou Guichet assisté;transactions_usagers, 'web' corrigé
+transactions;statut_transaction;texte;;Terminée, En cours, Rejetée ou Abandonnée;transactions_usagers, 'Terminee' corrigé
+transactions;delai_traitement_jours;décimal;jours;délai de traitement, vide si manquant ou négatif;transactions_usagers
+transactions;montant_paye_fcfa;entier;FCFA;montant payé;transactions_usagers
+transactions;tentatives_soumission;entier;;nombre de soumissions, vide si 0;transactions_usagers
+transactions;assistance_requise;booléen;;l'usager a eu besoin d'aide;transactions_usagers, Oui/Non converti
+transactions;delai_negatif;booléen;;délai d'origine négatif;calculé
+transactions;tentatives_nulles;booléen;;tentatives d'origine à 0;calculé
+transactions;annee;entier;;année de soumission;calculé
+transactions;trimestre;texte;;trimestre de soumission (2025-T1);calculé
+transactions;mois;texte;;mois de soumission (2025-01);calculé
+transactions;mois_complet;booléen;;faux pour décembre 2026;calculé
+transactions;delai_cible_jours;entier;jours;délai cible du service;services
+transactions;avant_lancement;booléen;;soumise avant le lancement du service;calculé
+transactions;structure_en_travaux;booléen;;traitée par une structure en travaux;calculé
+transactions;est_terminee;booléen;;statut Terminée;calculé
+transactions;est_rejetee;booléen;;statut Rejetée;calculé
+transactions;est_abandonnee;booléen;;statut Abandonnée;calculé
+transactions;est_en_cours;booléen;;statut En cours;calculé
+transactions;canal_numerique;booléen;;canal Web, Mobile ou USSD;calculé
+transactions;est_payant;booléen;;montant payé supérieur à 0;calculé
+transactions;delai_cible_respecte;booléen;;délai inférieur ou égal au délai cible, rempli pour les terminées avec délai;calculé
+transactions;paiement_non_termine;booléen;;montant payé sur une transaction non terminée;calculé
+tickets;ticket_id;texte;;identifiant du ticket;tickets_assistance
+tickets;date_ouverture;date;;date d'ouverture;tickets_assistance
+tickets;date_cloture;date;;date de clôture, vide si en attente;tickets_assistance
+tickets;commune_id;texte;;commune, vide si inconnue;tickets_assistance, COMMUNE_INCONNUE vidé
+tickets;service_id;texte;;service concerné;tickets_assistance
+tickets;categorie_ticket;texte;;type de problème;tickets_assistance, 'Connexion' regroupé
+tickets;priorite;texte;;Faible, Moyenne, Haute, Critique ou Urgente;tickets_assistance
+tickets;statut_ticket;texte;;Résolu, Escaladé, Fermé sans résolution ou En attente;tickets_assistance
+tickets;delai_resolution_brut;décimal;jours (annoncé en heures);délai d'origine conservé tel quel;tickets_assistance
+tickets;canal_reception;texte;;canal de réception du ticket;tickets_assistance
+tickets;note_resolution;entier;1 à 5;note donnée à la résolution;tickets_assistance
+tickets;annee;entier;;année d'ouverture;calculé
+tickets;trimestre;texte;;trimestre d'ouverture;calculé
+tickets;mois;texte;;mois d'ouverture;calculé
+tickets;mois_complet;booléen;;faux pour décembre 2026;calculé
+tickets;delai_resolution_jours;entier;jours;jours entre ouverture et clôture;calculé
+tickets;est_cloture;booléen;;ticket qui n'est plus en attente;calculé
+tickets;est_resolu;booléen;;statut Résolu;calculé
+enquete;reponse_id;texte;;identifiant de la réponse;enquete_satisfaction
+enquete;date_reponse;date;;date de la réponse;enquete_satisfaction
+enquete;usager_id;texte;;identifiant usager, non fiable pour relier les fichiers;enquete_satisfaction
+enquete;commune_id;texte;;commune du répondant, vide si non renseignée;enquete_satisfaction
+enquete;service_id;texte;;service évalué;enquete_satisfaction
+enquete;facilite_utilisation;entier;1 à 5;note de facilité, vide si hors échelle;enquete_satisfaction
+enquete;satisfaction_globale;entier;1 à 5;note de satisfaction, vide si hors échelle;enquete_satisfaction
+enquete;recommanderait_service;texte;;Oui, Non ou Ne sait pas;enquete_satisfaction, 'Incertain' regroupé
+enquete;commentaire_court;texte;;commentaire libre court;enquete_satisfaction
+enquete;tranche_age;texte;;tranche d'âge du répondant;enquete_satisfaction
+enquete;satisfaction_hors_echelle;booléen;;note de satisfaction d'origine hors échelle;calculé
+enquete;facilite_hors_echelle;booléen;;note de facilité d'origine hors échelle;calculé
+enquete;annee;entier;;année de la réponse;calculé
+enquete;trimestre;texte;;trimestre de la réponse;calculé
+enquete;mois;texte;;mois de la réponse;calculé
+enquete;mois_complet;booléen;;faux pour décembre 2026;calculé
+enquete;est_satisfait;booléen;;note de satisfaction de 4 ou 5;calculé
+campagnes;campagne_id;texte;;identifiant de la campagne;campagnes_sensibilisation
+campagnes;date_debut;date;;date de début;campagnes_sensibilisation
+campagnes;commune_id;texte;;commune ciblée;campagnes_sensibilisation
+campagnes;theme;texte;;thème de la campagne;campagnes_sensibilisation
+campagnes;canal_diffusion;texte;;canal utilisé;campagnes_sensibilisation
+campagnes;budget_fcfa;décimal;FCFA;budget, vide si manquant;campagnes_sensibilisation
+campagnes;personnes_touchees;entier;personnes;portée, vide si valeur à moins 100;campagnes_sensibilisation
+campagnes;interactions;entier;;nombre d'interactions;campagnes_sensibilisation
+campagnes;clics_ou_inscriptions;entier;;clics ou inscriptions;campagnes_sensibilisation
+campagnes;organisateur;texte;;organisateur de la campagne;campagnes_sensibilisation
+campagnes;personnes_touchees_invalide;booléen;;valeur d'origine à moins 100;calculé
+campagnes;annee;entier;;année de début;calculé
+campagnes;trimestre;texte;;trimestre de début;calculé
+campagnes;mois;texte;;mois de début;calculé
+campagnes;mois_complet;booléen;;faux pour décembre 2026;calculé
+campagnes;taux_interaction;décimal;ratio;interactions divisées par personnes touchées;calculé
+campagnes;taux_conversion;décimal;ratio;inscriptions divisées par personnes touchées;calculé
+campagnes;cout_par_inscription;décimal;FCFA;budget divisé par inscriptions;calculé

@@ -1,0 +1,35 @@
+﻿etape;table;action;nb_lignes;raison
+1;services;aucune correction;0;table complète et sans doublon
+2;communes;suppression de distance_lome_km;100;les communes du Golfe (Lomé) sont à plus de 470 km de Lomé, variable non fiable
+3;communes;ajout de la connectivité (jointure 1 pour 1 sur commune_id);100;une seule mesure par commune, aucune ligne ajoutée
+4;communes;valeurs manquantes de connectivité laissées vides;4;pas d'imputation, ces communes sont exclues des calculs qui utilisent la variable
+5;communes;signalement indice à 0 avec une couverture 4G;1;valeur conservée mais signalée (COM011)
+6;communes;création de tranche_connectivite (terciles de l'indice);100;pour comparer les communes par niveau de connectivité
+7;structures;signalement plus de postes que d'agents;10;possible (postes en libre service), conservé
+8;transactions;suppression des doublons exacts;16;lignes strictement identiques
+9;transactions;suppression de la version sans commune des identifiants en double;2;TX00847 et TX02829, l'autre version est identique avec la commune renseignée
+10;transactions;canal 'web' remplacé par 'Web';8;faute de casse
+11;transactions;statut 'Terminee' remplacé par 'Terminée';5;faute d'accent
+12;transactions;délai négatif remplacé par une valeur vide;4;un délai ne peut pas être négatif
+13;transactions;zéro tentative remplacé par une valeur vide;3;une transaction suppose au moins une soumission
+14;transactions;délais manquants laissés vides;355;pas d'imputation, seules 5 transactions terminées sont concernées (4 délais négatifs et 1 manquant)
+15;transactions;communes manquantes laissées vides;28;classées en non renseigné dans les analyses territoriales
+16;transactions;décembre 2026 signalé comme mois incomplet;7;données arrêtées au 1er décembre, exclu des tendances mensuelles
+17;transactions;signalement des transactions avant le lancement du service;14;SVC07, conservées mais à exclure des indicateurs de ce service
+18;transactions;signalement des transactions d'une structure en travaux;72;incohérence entre le statut et l'activité de STR008
+19;transactions;création de delai_cible_respecte;2749;calculé seulement pour les transactions terminées avec un délai connu
+20;transactions;signalement des paiements sur transaction non terminée;255;possible paiement au dépôt, conservé
+21;tickets;catégorie 'Connexion' regroupée avec 'Problème de connexion';10;même problème
+22;tickets;priorité 'Urgente' conservée;5;modalité non documentée, gardée à part plutôt que fusionnée sans preuve
+23;tickets;'COMMUNE_INCONNUE' remplacé par une valeur vide;5;pas d'identifiant de commune
+24;tickets;délai de résolution recalculé en jours à partir des dates;1223;la colonne en heures correspond au nombre de jours, colonne d'origine gardée sous delai_resolution_brut
+25;tickets;délais bruts à moins 5 remplacés par le calcul depuis les dates;5;valeur impossible, les dates sont présentes
+26;tickets;signalement des tickets de décembre 2026;1;mois incomplet
+27;enquete;satisfaction hors de 1 à 5 remplacée par une valeur vide;7;valeur 7 hors échelle
+28;enquete;facilité hors de 1 à 5 remplacée par une valeur vide;5;valeur 0 hors échelle
+29;enquete;'Incertain' regroupé avec 'Ne sait pas';6;même réponse
+30;enquete;communes manquantes laissées vides;22;classées en non renseigné
+31;enquete;création de est_satisfait (note 4 ou 5);1243;notes valides seulement
+32;campagnes;personnes touchées à moins 100 remplacées par une valeur vide;3;valeur de remplissage, pas un vrai chiffre
+33;campagnes;budgets manquants laissés vides;3;exclus des calculs de coût
+34;campagnes;création des taux d'interaction, de conversion et du coût par inscription;90;vides quand une composante manque
