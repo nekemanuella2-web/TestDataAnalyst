@@ -1,24 +1,22 @@
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
 
 from calculs import charger, filtrer, kpi, taux_par, campagnes_valides, rapport
 
 st.set_page_config(page_title="Services publics numériques, Togo AI Lab", layout="wide")
 
-# palette des rapports Togo AI Lab, sarcelle et or
+# palette des rapports Togo AI Lab, nuances de sarcelle avec une touche d'or
 FOND = "#F3F6F5"
 FOND_CARTE = "#FFFFFF"
 BORDURE = "#D8E3E1"
 PRINCIPAL = "#0B4F4A"
 ACCENT = "#F4B400"
-SECONDAIRE = "#14877D"
+SECONDAIRE = "#3E9C92"
+CLAIR = "#A8D5CE"
 ALERTE = "#D9622B"
-VIOLET_FONCE = "#7A4FA0"
 TEXTE = "#16302C"
 GRIS = "#8A9A97"
-COULEURS = [PRINCIPAL, ACCENT, SECONDAIRE, ALERTE, VIOLET_FONCE]
 VUES = ["Vue exécutive", "Adoption", "Qualité de service", "Expérience et territoires", "Campagnes", "Recommandations", "Méthodologie"]
 
 # mise en forme générale, les doubles accolades sont nécessaires dans une f-string
@@ -67,7 +65,7 @@ def carte(zone, libelle, valeur, effectif, couleur=PRINCIPAL):
 
 # chaque graphique est suivi de son constat
 def graphique(fig, constat, hauteur=380, zone=st):
-    # fond transparent pour que le graphique prenne le noir de la page
+    # fond transparent pour que le graphique prenne la couleur de la page
     fig.update_layout(height=hauteur, margin=dict(l=10, r=10, t=50, b=10), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
                       legend_title_text="", font=dict(family="Poppins, sans-serif", color=TEXTE), title_font=dict(color=PRINCIPAL, size=15))
     fig.update_xaxes(gridcolor=BORDURE, zerolinecolor=BORDURE)
@@ -136,7 +134,7 @@ if vue == "Vue exécutive":
     colonnes = st.columns(4) + st.columns(4)
     for i, (nom, (valeur, n)) in enumerate(valeurs.items()):
         unite, decimales, base = formats[nom]
-        carte(colonnes[i], nom, nombre(valeur, decimales, unite), f"n = {nombre(n, 0)} {base}", COULEURS[i % 4])
+        carte(colonnes[i], nom, nombre(valeur, decimales, unite), f"n = {nombre(n, 0)} {base}")
 
     par_mois = transactions[transactions["mois_complet"]].groupby("mois").size().reset_index(name="transactions")
     fig = px.line(par_mois, x="mois", y="transactions", markers=True, color_discrete_sequence=[PRINCIPAL],
@@ -196,31 +194,28 @@ elif vue == "Qualité de service":
     terminees = transactions[transactions["est_terminee"] & transactions["delai_traitement_jours"].notna()]
     # délai cible et délai médian réel de chaque service
     delais = terminees.groupby("nom_service").agg(cible=("delai_cible_jours", "first"), reel=("delai_traitement_jours", "median")).reset_index().sort_values("cible")
-    # un trait gris relie la cible au délai réel
-    fig = go.Figure()
-    for _, ligne in delais.iterrows():
-        fig.add_trace(go.Scatter(x=[ligne["cible"], ligne["reel"]], y=[ligne["nom_service"]] * 2, mode="lines",
-                                 line=dict(color="#B8C4C2", width=3), showlegend=False, hoverinfo="skip"))
-    fig.add_trace(go.Scatter(x=delais["cible"], y=delais["nom_service"], mode="markers", name="délai cible", marker=dict(color=ALERTE, size=11)))
-    fig.add_trace(go.Scatter(x=delais["reel"], y=delais["nom_service"], mode="markers", name="délai médian réel", marker=dict(color=PRINCIPAL, size=11)))
-    fig.update_layout(title=f"Délai cible et délai réel par service (jours), n = {nombre(len(terminees), 0)}")
+    delais = delais.rename(columns={"cible": "délai cible", "reel": "délai médian réel"})
+    fig = px.bar(delais, x=["délai cible", "délai médian réel"], y="nom_service", orientation="h", barmode="group",
+                 color_discrete_sequence=[CLAIR, PRINCIPAL], title=f"Délai cible et délai réel par service (jours), n = {nombre(len(terminees), 0)}")
+    fig.update_xaxes(title="jours")
+    fig.update_yaxes(title="")
     respect = kpi(f)["Respect du délai cible"][0]
     graphique(fig, f"Le délai réel est d'environ {nombre(terminees['delai_traitement_jours'].median(), 0)} jours partout, quelle que soit la cible. "
               f"Seules {nombre(respect, 0)} % des démarches respectent leur délai, ce sont les cibles à un jour qui sont hors d'atteinte.", 450)
 
     structures, taux_global = taux_par(transactions, "structure_id", "est_terminee")
-    structures = structures.sort_values("taux")
-    # orange si la structure est nettement en dessous de la moyenne
-    couleurs = structures["ecart"].map({"en dessous": ALERTE, "au-dessus": PRINCIPAL}).fillna(GRIS)
-    fig = go.Figure(go.Scatter(x=structures["taux"], y=structures["structure_id"], mode="markers", marker=dict(color=couleurs, size=9),
-                               error_x=dict(type="data", symmetric=False, array=structures["ic_haut"] - structures["taux"],
-                                            arrayminus=structures["taux"] - structures["ic_bas"], color="#B8C4C2")))
+    # les dix structures les plus faibles, en orange celles nettement sous la moyenne
+    structures = structures.sort_values("taux").head(10).sort_values("taux", ascending=False)
+    structures["groupe"] = structures["ecart"].map({"en dessous": "nettement en dessous"}).fillna("dans la norme")
+    fig = px.bar(structures, x="taux", y="structure_id", orientation="h", color="groupe", text_auto=".1f",
+                 color_discrete_map={"nettement en dessous": ALERTE, "dans la norme": SECONDAIRE}, hover_data=["n", "ic_bas", "ic_haut"],
+                 title=f"Les dix structures qui terminent le moins de démarches (%), moyenne {nombre(taux_global, 1, ' %')}")
     fig.add_vline(x=taux_global, line_dash="dash", line_color=ACCENT)
-    fig.update_layout(title=f"Démarches terminées par structure (%), intervalle à 95 %, moyenne {nombre(taux_global, 1, ' %')}")
-    fig.update_yaxes(tickfont=dict(size=9))
+    fig.update_xaxes(title="%")
+    fig.update_yaxes(title="")
     faibles = structures[structures["ecart"] == "en dessous"]["structure_id"].tolist()
     texte = f"En orange, les structures nettement en dessous de la moyenne, {', '.join(faibles)}." if faibles else "Aucune structure n'est nettement en dessous de la moyenne."
-    graphique(fig, texte, 750)
+    graphique(fig, texte, 420)
 
     # la priorité Urgente est laissée de côté, elle ne compte que 4 tickets
     ordre = ["Critique", "Haute", "Moyenne", "Faible"]
@@ -241,11 +236,10 @@ elif vue == "Expérience et territoires":
     gauche, droite = st.columns(2)
     resultat, taux_global = taux_par(enquete, "region", "est_satisfait")
     resultat = resultat[resultat["region"] != "Non renseigné"].sort_values("taux")
-    fig = px.scatter(resultat, x="taux", y="region", error_x=resultat["ic_haut"] - resultat["taux"],
-                     error_x_minus=resultat["taux"] - resultat["ic_bas"], color_discrete_sequence=[PRINCIPAL],
-                     title=f"Usagers satisfaits par région (%), n = {nombre(resultat['n'].sum(), 0)}")
+    fig = px.bar(resultat, x="taux", y="region", orientation="h", text_auto=".1f", color_discrete_sequence=[SECONDAIRE],
+                 hover_data=["n", "ic_bas", "ic_haut"], title=f"Usagers satisfaits par région (%), n = {nombre(resultat['n'].sum(), 0)}")
     fig.add_vline(x=taux_global, line_dash="dash", line_color=ACCENT)
-    fig.update_traces(marker=dict(size=11))
+    fig.update_xaxes(title="%")
     fig.update_yaxes(title="")
     hauts = resultat[resultat["ecart"] == "au-dessus"]["region"].tolist()
     texte = f"{nombre(taux_global, 0)} % des usagers sont satisfaits. " + (f"{', '.join(hauts)} se détache nettement au-dessus." if hauts else "Aucune région ne se détache nettement.")
@@ -295,10 +289,10 @@ elif vue == "Campagnes":
         st.warning("Aucune campagne valide ne correspond aux filtres choisis.")
         st.stop()
     colonnes = st.columns(4)
-    carte(colonnes[0], "Campagnes valides", nombre(len(valides), 0), f"{len(campagnes) - len(valides)} exclue(s)", PRINCIPAL)
-    carte(colonnes[1], "Personnes touchées", nombre(valides["personnes_touchees"].sum(), 0), "campagnes valides", ACCENT)
-    carte(colonnes[2], "Conversion", nombre(rapport(valides["clics_ou_inscriptions"].sum(), valides["personnes_touchees"].sum()), 1, " %"), "inscriptions / personnes touchées", SECONDAIRE)
-    carte(colonnes[3], "Coût par inscription", nombre(rapport(valides["budget_fcfa"].sum(), valides["clics_ou_inscriptions"].sum(), 1), 0, " FCFA"), "budget / inscriptions", ALERTE)
+    carte(colonnes[0], "Campagnes valides", nombre(len(valides), 0), f"{len(campagnes) - len(valides)} exclue(s)")
+    carte(colonnes[1], "Personnes touchées", nombre(valides["personnes_touchees"].sum(), 0), "campagnes valides")
+    carte(colonnes[2], "Conversion", nombre(rapport(valides["clics_ou_inscriptions"].sum(), valides["personnes_touchees"].sum()), 1, " %"), "inscriptions / personnes touchées")
+    carte(colonnes[3], "Coût par inscription", nombre(rapport(valides["budget_fcfa"].sum(), valides["clics_ou_inscriptions"].sum(), 1), 0, " FCFA"), "budget / inscriptions")
 
     # taux calculés sur les sommes de chaque canal, pas en moyenne des campagnes
     sommes = valides.groupby("canal_diffusion")[["budget_fcfa", "personnes_touchees", "clics_ou_inscriptions"]].sum()
@@ -310,7 +304,7 @@ elif vue == "Campagnes":
                  text_auto=".1f", title="Conversion par canal de diffusion (%)")
     fig.update_yaxes(title="")
     graphique(fig, "Les canaux convertissent tous entre 7 et 9 % environ.", zone=gauche)
-    fig = px.bar(sommes.sort_values("cout"), x="cout", y="canal_diffusion", orientation="h", color_discrete_sequence=[ALERTE],
+    fig = px.bar(sommes.sort_values("cout"), x="cout", y="canal_diffusion", orientation="h", color_discrete_sequence=[PRINCIPAL],
                  text_auto=",.0f", title="Coût par inscription par canal de diffusion (FCFA)")
     fig.update_yaxes(title="")
     cher = sommes.sort_values("cout").iloc[-1]
@@ -331,25 +325,25 @@ elif vue == "Campagnes":
 elif vue == "Recommandations":
     st.markdown("Cinq priorités, de la plus urgente à la moins urgente, tirées des analyses de toute la période. Les cibles sont des propositions à valider.")
     priorites = [
-        ("Revoir les délais cibles", "direction du numérique et services", PRINCIPAL,
+        ("Revoir les délais cibles", "direction du numérique et services",
          "Tous les dossiers sont traités en quatre jours environ, alors que quatre services promettent un jour.",
          "Fixer des cibles réalistes et accélérer d'abord les paiements et la prise de rendez-vous.", "60 % dans le délai"),
-        ("Créer une file d'urgence pour l'assistance", "équipe d'assistance", ALERTE,
+        ("Créer une file d'urgence pour l'assistance", "équipe d'assistance",
          "Un ticket critique attend vingt jours, comme un ticket faible.",
          "Traiter à part les tickets critiques et suivre leur délai chaque mois.", "tickets critiques en 3 jours"),
-        ("Appuyer les structures STR014 et STR035", "tutelle des deux structures", SECONDAIRE,
+        ("Appuyer les structures STR014 et STR035", "tutelle des deux structures",
          "Elles terminent à peine une démarche sur deux, contre 65,6 % en moyenne.",
          "Analyser leurs rejets et abandons, puis renforcer le personnel.", "65 % de démarches terminées"),
-        ("Simplifier les parcours", "équipes des services", ACCENT,
+        ("Simplifier les parcours", "équipes des services",
          "Seuls 43 % des usagers sont satisfaits et la facilité d'utilisation est le facteur le plus lié à la satisfaction.",
          "Commencer par la prise de rendez-vous et les paiements, en testant avec des usagers.", "50 % de satisfaits"),
-        ("Réorienter la sensibilisation", "équipe communication", VIOLET_FONCE,
+        ("Réorienter la sensibilisation", "équipe communication",
          "L'accompagnement convertit le mieux et la radio coûte le plus cher.",
          "Privilégier l'accompagnement de proximité, réduire la radio et prévoir des communes témoins.", "10 % de conversion"),
     ]
-    # une carte par priorité, avec sa couleur sur le bord gauche
-    for i, (titre, pilote, couleur, base, action, cible) in enumerate(priorites, 1):
-        st.markdown(f"""<div class="priorite" style="border-left-color:{couleur}"><b style="color:{PRINCIPAL}">Priorité {i} · {titre}</b>
+    # une carte par priorité
+    for i, (titre, pilote, base, action, cible) in enumerate(priorites, 1):
+        st.markdown(f"""<div class="priorite"><b style="color:{PRINCIPAL}">Priorité {i} · {titre}</b>
 <p style="color:#5D726E">Pilote · {pilote}</p><p><b>Constat.</b> {base}</p><p><b>Action.</b> {action}</p><p><b>Cible proposée.</b> {cible}</p></div>""",
                     unsafe_allow_html=True)
     precision("Ces recommandations s'appuient sur des associations observées dans des données fictives, pas sur des causes prouvées.",
