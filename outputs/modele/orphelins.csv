@@ -1,0 +1,13 @@
+﻿table;cle;lignes;vides;inconnues;taux_vides_pct
+transactions;service_id;4200;0;0;0.0
+transactions;commune_id;4200;28;0;0.7
+transactions;structure_id;4200;0;0;0.0
+transactions;mois;4200;0;0;0.0
+tickets;service_id;1450;0;0;0.0
+tickets;commune_id;1450;5;0;0.3
+tickets;mois;1450;0;0;0.0
+enquete;service_id;1250;0;0;0.0
+enquete;commune_id;1250;22;0;1.8
+enquete;mois;1250;0;0;0.0
+campagnes;commune_id;90;0;0;0.0
+campagnes;mois;90;0;0;0.0

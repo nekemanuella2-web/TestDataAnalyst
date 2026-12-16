@@ -112,3 +112,7 @@ campagnes;mois_complet;booléen;;faux pour décembre 2026;calculé
 campagnes;taux_interaction;décimal;ratio;interactions divisées par personnes touchées;calculé
 campagnes;taux_conversion;décimal;ratio;inscriptions divisées par personnes touchées;calculé
 campagnes;cout_par_inscription;décimal;FCFA;budget divisé par inscriptions;calculé
+calendrier;mois;texte;;mois au format 2025-01, clé de la table;calculé
+calendrier;annee;entier;;année du mois;calculé
+calendrier;trimestre;texte;;trimestre du mois (2025-T1);calculé
+calendrier;mois_complet;booléen;;faux pour décembre 2026;calculé

@@ -1,0 +1,35 @@
+﻿controle;table;cle;valeur;attendu;resultat
+clé unique;services;service_id;0;0;ok
+clé unique;communes;commune_id;0;0;ok
+clé unique;structures;structure_id;0;0;ok
+clé unique;calendrier;mois;0;0;ok
+clé unique;transactions;transaction_id;0;0;ok
+clé unique;tickets;ticket_id;0;0;ok
+clé unique;enquete;reponse_id;0;0;ok
+clé unique;campagnes;campagne_id;0;0;ok
+clé inconnue;transactions;service_id;0;0;ok
+clé inconnue;transactions;commune_id;0;0;ok
+clé inconnue;transactions;structure_id;0;0;ok
+clé inconnue;transactions;mois;0;0;ok
+clé inconnue;tickets;service_id;0;0;ok
+clé inconnue;tickets;commune_id;0;0;ok
+clé inconnue;tickets;mois;0;0;ok
+clé inconnue;enquete;service_id;0;0;ok
+clé inconnue;enquete;commune_id;0;0;ok
+clé inconnue;enquete;mois;0;0;ok
+clé inconnue;campagnes;commune_id;0;0;ok
+clé inconnue;campagnes;mois;0;0;ok
+lignes après jointure;transactions;service_id;4200;4200;ok
+lignes après jointure;transactions;commune_id;4200;4200;ok
+lignes après jointure;transactions;structure_id;4200;4200;ok
+lignes après jointure;transactions;mois;4200;4200;ok
+lignes après jointure;tickets;service_id;1450;1450;ok
+lignes après jointure;tickets;commune_id;1450;1450;ok
+lignes après jointure;tickets;mois;1450;1450;ok
+lignes après jointure;enquete;service_id;1250;1250;ok
+lignes après jointure;enquete;commune_id;1250;1250;ok
+lignes après jointure;enquete;mois;1250;1250;ok
+lignes après jointure;campagnes;commune_id;90;90;ok
+lignes après jointure;campagnes;mois;90;90;ok
+somme par service;transactions;service_id;4200;4200;ok
+somme par région;transactions;commune_id;4200;4200;ok
