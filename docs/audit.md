@@ -1,6 +1,6 @@
 # Audit des données
 
-Le script src/audit.py lit les huit fichiers bruts sans les modifier. Il produit quatre tables dans outputs/audit, avec l'inventaire des sources, le profil de chaque variable, les contrôles de qualité et une comparaison entre l'enquête et les transactions.
+La première partie du notebook notebooks/exploration.ipynb audite les huit fichiers bruts sans les modifier. Elle produit quatre tables dans outputs/audit, avec l'inventaire des sources, le profil de chaque variable, les contrôles de qualité et une comparaison entre l'enquête et les transactions.
 
 ## Vue d'ensemble
 

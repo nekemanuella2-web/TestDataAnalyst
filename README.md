@@ -58,8 +58,11 @@ pip install -r requirements.txt
 
 ## Reproduction
 
+Ouvrir et exécuter le notebook d'exploration depuis le dossier notebooks.
+
 ```bash
-python src/audit.py
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace exploration.ipynb
 ```
 
 ## Livrables
