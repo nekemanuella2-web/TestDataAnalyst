@@ -1,122 +1,84 @@
-# 1. Cadrage métier et compréhension des données
+# Cadrage métier
 
-> Périmètre : 8 fichiers CSV **synthétiques et fictifs** fournis pour le test (janvier 2025 – décembre 2026). Les chiffres cités ici proviennent de l'audit des fichiers bruts (`data/raw/`) et ne constituent pas des statistiques officielles sur le Togo.
+Les données utilisées sont synthétiques et fictives. Elles couvrent la période de janvier 2025 à décembre 2026 et ne représentent pas des statistiques officielles du Togo.
 
----
+## La problématique
 
-## 1.1 Problématique
+Mettre un service public en ligne ne suffit pas pour qu'il soit utilisé. Le Togo AI Lab veut savoir si les services numériques sont vraiment adoptés, si les démarches aboutissent dans les délais prévus, et où se trouvent les blocages.
 
-La mise en ligne de services publics ne garantit pas leur adoption effective. Le Togo AI Lab veut savoir :
+La question à laquelle ce travail doit répondre est donc la suivante : les services publics numériques sont-ils utilisés et menés à leur terme dans de bonnes conditions, et sur quels services, canaux ou territoires faut-il agir en priorité ?
 
-> **Les services publics numériques sont-ils réellement utilisés et menés à leur terme dans des délais satisfaisants, et où se situent les freins — par service, canal, territoire, support ou connectivité — sur lesquels agir en priorité ?**
+J'ai découpé cette question en trois volets : l'adoption des services, la qualité du service rendu, et l'expérience des usagers avec les leviers qui peuvent l'améliorer (connectivité, assistance, campagnes de sensibilisation).
 
-Cette question se décompose en trois axes :
+## À qui s'adresse le tableau de bord
 
-1. **Adoption** : volumes, canaux utilisés, évolution dans le temps, couverture territoriale.
-2. **Qualité de service** : aboutissement des démarches, rejets, abandons, respect des délais cibles, efficacité du support.
-3. **Expérience et leviers** : satisfaction des usagers, rôle de la connectivité, portée et conversion des campagnes de sensibilisation.
+Le premier public est la direction du ministère et l'équipe du Togo AI Lab. Ils ont besoin d'une vue d'ensemble chaque mois, avec les points d'alerte, pour décider où agir.
 
-## 1.2 Destinataires du tableau de bord
+Le deuxième public regroupe les responsables de services et de structures publiques. Ils suivent leurs propres chiffres : rejets, abandons, délais de traitement.
 
-| Destinataire | Besoin principal | Vue principale | Fréquence |
-|---|---|---|---|
-| Cabinet / direction du ministère de la Transformation numérique | Vision d'ensemble, alertes, arbitrages | Vue exécutive | Mensuelle |
-| Togo AI Lab (pilotage du programme) | Suivi des KPI, priorisation des actions | Toutes les vues | Mensuelle |
-| Responsables de services numériques | Performance de leur service : rejets, abandons, délais | Adoption et transactions, Qualité de service | Hebdomadaire / mensuelle |
-| Responsables des structures publiques | Activité et délais de leur structure | Qualité de service | Mensuelle |
-| Équipe support / relation usager | Volumes de tickets, catégories, délais de résolution | Qualité de service | Hebdomadaire |
-| Autorités territoriales (préfectures, communes) | Disparités d'usage et de connectivité | Expérience et territoires | Trimestrielle |
-| Équipe communication | Portée, conversion et coût des campagnes | Sensibilisation | Par campagne |
+Viennent ensuite l'équipe d'assistance aux usagers, qui suit les tickets, les autorités locales, qui s'intéressent aux écarts entre territoires, et l'équipe communication, qui évalue ses campagnes.
 
-## 1.3 Questions métier
+## Les questions métier
 
-Chaque question est reliée aux sources qui permettent d'y répondre et aux KPI associés (détaillés en étape 6).
+1. Quels services et quels canaux concentrent les transactions, et comment l'usage évolue-t-il dans le temps ?
+2. Quels services, structures ou territoires ont des taux élevés de rejet, d'abandon ou de retard par rapport au délai cible ?
+3. Quels types de difficultés génèrent le plus de tickets d'assistance, et en combien de temps sont-ils résolus ?
+4. La satisfaction des usagers change-t-elle selon le service, la région ou l'âge ?
+5. Les communes mieux connectées utilisent-elles davantage les services numériques ?
+6. Les campagnes de sensibilisation touchent-elles et convertissent-elles différemment selon le canal et le territoire, et à quel coût ?
+7. Les structures publiques ont-elles les moyens (agents, postes informatiques) adaptés à leur activité ?
 
-| # | Question métier | Sources | KPI / indicateurs | Réserves anticipées |
-|---|---|---|---|---|
-| Q1 | Quels services et canaux concentrent les transactions, et comment l'usage évolue-t-il dans le temps ? | transactions, catalogue | Volume mensuel, part des canaux numériques autonomes | Décembre 2026 incomplet |
-| Q2 | Quels services, structures ou territoires présentent des taux élevés de rejet, d'abandon ou de dépassement du délai cible ? | transactions, catalogue, structures, référentiel | Taux d'aboutissement, de rejet, d'abandon, de respect du délai cible | Délai manquant sur ~25 % des transactions non terminées |
-| Q3 | Quelles difficultés génèrent le plus de tickets, et en combien de temps sont-elles résolues ? | tickets, catalogue | Volume par catégorie, taux de résolution, délai médian | Unité du délai à corriger (jours et non heures) |
-| Q4 | La satisfaction diffère-t-elle selon le service, le territoire ou la tranche d'âge ? | enquête, catalogue, référentiel | CSAT, taux de recommandation | Enquête non reliée aux transactions ; effectifs faibles par commune |
-| Q5 | La connectivité est-elle associée à des différences d'usage du numérique ? | transactions, connectivité, référentiel | Transactions pour 1 000 habitants, part des canaux numériques par tranche de connectivité | Association ≠ causalité ; années de mesure hétérogènes |
-| Q6 | Les campagnes ont-elles une portée et une conversion différentes selon le canal, le thème et le territoire, et à quel coût ? | campagnes, référentiel | Taux d'interaction, taux de conversion, coût par inscription | Aucune attribution d'effet possible sur l'adoption |
-| Q7 | Les structures publiques ont-elles les capacités (agents, postes numériques, statut) adaptées à leur activité ? | structures, transactions | Transactions par agent / par poste, performance selon le statut | 1 structure « En travaux » traite pourtant 72 transactions |
+## Inventaire des sources
 
-## 1.4 Inventaire des sources
+Tous les fichiers utilisent le point-virgule comme séparateur et sont encodés en UTF-8 avec BOM.
 
-Lecture : séparateur `;`, encodage UTF-8 avec BOM. « Clé unique » = l'identifiant de ligne est-il unique dans le fichier brut ?
+| Fichier | Lignes | Colonnes | Une ligne correspond à | Clé | Période |
+|---|---:|---:|---|---|---|
+| transactions_usagers | 4 218 | 12 | une transaction | transaction_id | janv. 2025 à déc. 2026 |
+| catalogue_services_numeriques | 12 | 8 | un service | service_id | lancés entre 2021 et 2025 |
+| structures_publiques | 50 | 8 | une structure | structure_id | mises en service entre 2019 et 2024 |
+| referentiel_territorial | 100 | 7 | une commune | commune_id | sans date |
+| couverture_connectivite | 100 | 6 | une commune | commune_id | mesures de 2024 à 2026 |
+| tickets_assistance | 1 450 | 11 | un ticket | ticket_id | janv. 2025 à déc. 2026 |
+| enquete_satisfaction | 1 250 | 10 | une réponse | reponse_id | janv. 2025 à nov. 2026 |
+| campagnes_sensibilisation | 90 | 10 | une campagne | campagne_id | janv. 2025 à nov. 2026 |
 
-| Fichier | Lignes | Col. | Granularité vérifiée | Clé | Clé unique | Clés étrangères | Période |
-|---|---:|---:|---|---|---|---|---|
-| transactions_usagers | 4 218 | 12 | 1 transaction soumise | transaction_id | ❌ 18 doublons (16 exacts) | service_id, commune_id, structure_id, usager_id | 2025-01-01 → 2026-12-01 |
-| catalogue_services_numeriques | 12 | 8 | 1 service | service_id | ✅ | — | lancements 2021-01 → 2025-02 |
-| structures_publiques | 50 | 8 | 1 structure | structure_id | ✅ | commune_id | mises en service 2019-01 → 2024-12 |
-| referentiel_territorial | 100 | 7 | 1 commune | commune_id | ✅ | — | — |
-| couverture_connectivite | 100 | 6 | 1 commune (une seule année de mesure par commune : 2024, 2025 ou 2026) | commune_id | ✅ | commune_id | mesures 2024 → 2026 |
-| tickets_assistance | 1 450 | 11 | 1 ticket | ticket_id | ✅ | service_id, commune_id | 2025-01-01 → 2026-12-01 |
-| enquete_satisfaction | 1 250 | 10 | 1 réponse | reponse_id | ✅ | service_id, commune_id, usager_id | 2025-01-01 → 2026-11-30 |
-| campagnes_sensibilisation | 90 | 10 | 1 campagne rattachée à une commune | campagne_id | ✅ | commune_id | 2025-01-06 → 2026-11-27 |
+La clé des transactions n'est pas unique : 18 identifiants apparaissent deux fois, dont 16 lignes strictement identiques. Toutes les autres clés sont uniques.
 
-**Types principaux**
+## Comment les fichiers se relient
 
-| Fichier | Dates | Numériques | Catégorielles |
-|---|---|---|---|
-| transactions | date_soumission | delai_traitement_jours, montant_paye_fcfa, tentatives_soumission | canal (5 → 4 après harmonisation), statut_transaction (5 → 4), assistance_requise |
-| catalogue | date_lancement | delai_cible_jours (1 à 7 j) | domaine (8), type_service (8), disponible_mobile, niveau_priorite (3) |
-| structures | date_mise_service | effectif_total, postes_numeriques | type_structure (4), statut (3) |
-| référentiel | — | population_estimee, taux_urbanisation_pct, distance_lome_km | commune (100), prefecture (26), region (5) |
-| connectivité | annee_mesure | couverture_4g_pct, couverture_internet_fixe_pct, debit_median_mbps, indice_accessibilite_numerique | — |
-| tickets | date_ouverture, date_cloture | delai_resolution_heures, note_resolution (1-5) | categorie_ticket (8 → 7), priorite (5), statut_ticket (4), canal_reception (4) |
-| enquête | date_reponse | facilite_utilisation, satisfaction_globale (échelle 1-5) | recommanderait_service (4 → 3), commentaire_court (5), tranche_age (5) |
-| campagnes | date_debut | budget_fcfa, personnes_touchees, interactions, clics_ou_inscriptions | theme (5), canal_diffusion (5), organisateur (4) |
+Trois fichiers servent de référence : le catalogue des services, les structures et le référentiel des communes. Les quatre autres décrivent des événements (transactions, tickets, réponses à l'enquête, campagnes) et se rattachent à ces références.
 
-## 1.5 Schéma des sources et relations envisageables
+Les transactions se relient au catalogue par service_id, aux structures par structure_id et aux communes par commune_id. Les tickets et les réponses à l'enquête se relient au catalogue et aux communes. Les campagnes se relient aux communes. La connectivité correspond exactement au référentiel, avec une ligne par commune.
 
-```mermaid
-erDiagram
-    CATALOGUE_SERVICES ||--o{ TRANSACTIONS : "service_id"
-    CATALOGUE_SERVICES ||--o{ TICKETS : "service_id"
-    CATALOGUE_SERVICES ||--o{ ENQUETE : "service_id"
-    STRUCTURES ||--o{ TRANSACTIONS : "structure_id"
-    REFERENTIEL_TERRITORIAL ||--o{ TRANSACTIONS : "commune_id (usager)"
-    REFERENTIEL_TERRITORIAL ||--o{ TICKETS : "commune_id"
-    REFERENTIEL_TERRITORIAL ||--o{ ENQUETE : "commune_id"
-    REFERENTIEL_TERRITORIAL ||--o{ CAMPAGNES : "commune_id"
-    REFERENTIEL_TERRITORIAL ||--o{ STRUCTURES : "commune_id (implantation)"
-    REFERENTIEL_TERRITORIAL ||--|| CONNECTIVITE : "commune_id"
-```
+J'ai vérifié chacune de ces relations. Aucun identifiant de service ou de structure n'est inconnu. Côté communes, il manque l'information sur 30 transactions et 22 réponses à l'enquête, et 5 tickets portent la valeur « COMMUNE_INCONNUE ». Ces lignes seront gardées et classées comme « non renseigné ».
 
-**Relations vérifiées sur les données brutes**
+## Ce qu'on ne peut pas relier de façon fiable
 
-| Relation | Cardinalité | Résultat du contrôle | Utilisable ? |
-|---|---|---|---|
-| transactions → catalogue (service_id) | N:1 | 0 orphelin | ✅ |
-| transactions → structures (structure_id) | N:1 | 0 orphelin, 50 structures toutes actives | ✅ |
-| transactions → référentiel (commune_id) | N:1 | 0 orphelin, 30 communes manquantes | ✅ (membre « Non renseigné ») |
-| tickets → catalogue | N:1 | 0 orphelin | ✅ |
-| tickets → référentiel | N:1 | 5 tickets en `COMMUNE_INCONNUE` | ✅ (membre « Non renseigné ») |
-| enquête → catalogue / référentiel | N:1 | 0 orphelin, 22 communes manquantes | ✅ |
-| campagnes → référentiel | N:1 | 0 orphelin, 62 communes couvertes sur 100 | ✅ |
-| structures → référentiel | N:1 | 0 orphelin, 1 structure par commune, 50 communes | ✅ |
-| référentiel ↔ connectivité | 1:1 | 100 = 100, aucune ligne dupliquée | ✅ |
+Les réponses à l'enquête ne peuvent pas être reliées aux transactions. L'identifiant usager existe dans les deux fichiers, mais il n'est pas stable : la plupart des usagers qui ont plusieurs transactions apparaissent dans des communes différentes. Sur 181 réponses qui correspondent à une transaction du même usager pour le même service, une seule a la même commune. Je comparerai donc la satisfaction et la performance par service ou par région, jamais usager par usager.
 
-## 1.6 Limites et rapprochements non fiables
+Les tickets ne contiennent pas de numéro de transaction. On ne peut les rapprocher des transactions que de manière globale, par service et par mois.
 
-| Rapprochement | Pourquoi il n'est pas fiable | Conséquence pour l'analyse |
-|---|---|---|
-| **Enquête ↔ transactions** (via usager_id) | 829 usagers sont communs, mais sur 181 réponses retrouvées par (usager, service), **1 seule** a la même commune. Par ailleurs, 1 237 des 1 252 usagers ayant plusieurs transactions apparaissent dans **plusieurs communes**. `usager_id` n'identifie donc pas un usager de manière stable. | Aucune jointure au niveau individuel. Satisfaction et performance comparées uniquement par service, région ou mois. |
-| **Tickets ↔ transactions** | Aucune clé commune (pas de transaction_id dans les tickets). | Comparaison agrégée uniquement : tickets pour 100 transactions par service et par mois. |
-| **Commune de la transaction ↔ commune de la structure** | Elles coïncident sur 37 transactions sur 4 218 : `commune_id` d'une transaction désigne le lieu de l'usager, pas celui du guichet. | Analyse territoriale par commune de l'usager ; analyse par structure séparée, sans territorialiser son activité. |
-| **Connectivité ↔ usage dans le temps** | Une seule mesure par commune, à une année qui varie (2024 : 38, 2025 : 37, 2026 : 25). | Pas d'évolution de la connectivité ; comparaison entre communes avec réserve ; association transversale uniquement. |
-| **Campagnes ↔ adoption** | Pas de groupe témoin, 62 communes ciblées, transactions non rattachées à une campagne. | Indicateurs de campagne descriptifs (portée, conversion, coût). Aucun effet causal attribué. |
-| **Distance à Lomé** | Les 3 communes de la préfecture du Golfe (Lomé) sont à plus de 470 km de Lomé. | Variable écartée. |
-| **Satisfaction par commune** | 6 à 21 réponses par commune. | Analyse au niveau de la région (181 à 294 réponses). |
-| **Représentativité de l'enquête** | Mode de collecte inconnu, échantillon non aléatoire probable. | Résultats présentés comme ceux des répondants, pas de l'ensemble des usagers. |
+La commune d'une transaction n'est presque jamais celle de la structure qui l'a traitée (37 cas sur 4 218). Elle correspond donc au lieu de l'usager. L'analyse par territoire se fera sur cette base, et l'analyse des structures sera faite à part.
 
-## 1.7 Principaux points de vigilance qualité (détaillés à l'étape 2)
+La connectivité n'a été mesurée qu'une fois par commune, et pas la même année partout. On ne peut donc pas suivre son évolution, et les comparaisons entre communes restent approximatives.
 
-- Transactions : doublons, libellés non harmonisés (`web`, `Terminee`), délais négatifs, tentatives nulles, transactions SVC07 antérieures au lancement du service, montants payés sur des transactions non terminées, mois de décembre 2026 incomplet.
-- Tickets : délai annoncé en heures mais égal au nombre de jours entre ouverture et clôture, valeur sentinelle −5, catégories en doublon, priorité `Urgente` non documentée.
-- Enquête : notes hors échelle (7 et 0), modalités de recommandation à harmoniser.
-- Campagnes : valeur sentinelle −100 sur les personnes touchées, budgets manquants.
-- Structures : une structure « En travaux » enregistre 72 transactions ; 10 structures ont plus de postes numériques que d'agents.
+Les campagnes ne peuvent pas être reliées à une hausse d'usage. Il n'y a pas de groupe de comparaison et les transactions ne mentionnent aucune campagne. Je me limiterai à décrire leur portée, leur taux de conversion et leur coût.
+
+La distance à Lomé n'est pas utilisable : les communes de la préfecture du Golfe, qui correspond à Lomé, sont indiquées à plus de 470 km.
+
+Enfin, l'enquête compte entre 6 et 21 réponses par commune. C'est trop peu pour comparer les communes entre elles, donc la satisfaction sera analysée par région.
+
+## Les points de qualité à traiter
+
+Les transactions contiennent des doublons, des libellés écrits de deux façons (« web » et « Web », « Terminee » et « Terminée »), quelques délais négatifs, des transactions sans aucune tentative, des transactions sur un service avant sa date de lancement, et un mois de décembre 2026 incomplet.
+
+Dans les tickets, le délai de résolution est annoncé en heures mais correspond en réalité au nombre de jours entre l'ouverture et la clôture. Il y a aussi une valeur impossible (moins 5) et deux catégories qui désignent la même chose.
+
+Dans l'enquête, quelques notes sortent de l'échelle de 1 à 5.
+
+Dans les campagnes, trois lignes indiquent moins 100 personnes touchées et trois budgets sont manquants.
+
+Côté structures, une structure déclarée en travaux enregistre pourtant 72 transactions.
+
+Tous ces points seront traités et documentés à l'étape de nettoyage.
