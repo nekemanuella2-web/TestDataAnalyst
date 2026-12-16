@@ -7,17 +7,17 @@ from calculs import charger, filtrer, kpi, taux_par, campagnes_valides, rapport
 
 st.set_page_config(page_title="Services publics numériques, Togo AI Lab", layout="wide")
 
-# palette noir et violet sombre
-FOND = "#0B0A10"
-FOND_CARTE = "#17121F"
-BORDURE = "#2E2540"
-PRINCIPAL = "#8B5CF6"
-ACCENT = "#C4B5FD"
-SECONDAIRE = "#A855F7"
-ALERTE = "#F97316"
-VIOLET_FONCE = "#6D28D9"
-TEXTE = "#E9E6F0"
-GRIS = "#6B6478"
+# palette des rapports Togo AI Lab, sarcelle et or
+FOND = "#F3F6F5"
+FOND_CARTE = "#FFFFFF"
+BORDURE = "#D8E3E1"
+PRINCIPAL = "#0B4F4A"
+ACCENT = "#F4B400"
+SECONDAIRE = "#14877D"
+ALERTE = "#D9622B"
+VIOLET_FONCE = "#7A4FA0"
+TEXTE = "#16302C"
+GRIS = "#8A9A97"
 COULEURS = [PRINCIPAL, ACCENT, SECONDAIRE, ALERTE, VIOLET_FONCE]
 VUES = ["Vue exécutive", "Adoption", "Qualité de service", "Expérience et territoires", "Campagnes", "Recommandations", "Méthodologie"]
 
@@ -28,21 +28,21 @@ html, body, [class*="css"], div[data-testid="stMarkdownContainer"] {{ font-famil
 .block-container {{ padding: 1rem 2.25rem 3rem; max-width: 100%; }}
 header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
 div[data-testid="stToolbar"], div[data-testid="stDecoration"] {{ display: none; }}
-.bandeau {{ background: linear-gradient(120deg, #000000 0%, #2E1065 100%); border-bottom: 3px solid {PRINCIPAL}; border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 0.8rem; }}
+.bandeau {{ background: {PRINCIPAL}; border-bottom: 4px solid {ACCENT}; border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 0.8rem; }}
 .bandeau .surtitre {{ color: {ACCENT}; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }}
 .bandeau h1 {{ color: white; font-size: 1.7rem; margin: 0.2rem 0; padding: 0; }}
-.bandeau .periode {{ color: #A49DB3; font-size: 0.85rem; }}
-div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] {{ background: {VIOLET_FONCE} !important; border-color: {PRINCIPAL} !important; }}
+.bandeau .periode {{ color: #5D726E; font-size: 0.85rem; }}
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] {{ background: {PRINCIPAL} !important; border-color: {PRINCIPAL} !important; }}
 div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] p {{ color: white !important; }}
 .carte {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-top: 4px solid {PRINCIPAL}; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; }}
 .carte .valeur {{ font-size: 1.6rem; font-weight: 700; }}
 .carte .libelle {{ color: {TEXTE}; font-size: 0.85rem; font-weight: 600; }}
-.carte .effectif {{ color: #A49DB3; font-size: 0.75rem; }}
-.constat {{ background: {FOND_CARTE}; border-left: 4px solid {PRINCIPAL}; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 1.2rem; font-size: 0.88rem; }}
-.precision {{ background: #1E1530; border-left: 4px solid {ACCENT}; border-radius: 8px; padding: 0.6rem 1rem; margin-top: 1rem; font-size: 0.85rem; }}
+.carte .effectif {{ color: #5D726E; font-size: 0.75rem; }}
+.constat {{ background: #E0EFEA; border-left: 4px solid {PRINCIPAL}; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 1.2rem; font-size: 0.88rem; }}
+.precision {{ background: #FFF6DB; border-left: 4px solid {ACCENT}; border-radius: 8px; padding: 0.6rem 1rem; margin-top: 1rem; font-size: 0.85rem; }}
 .priorite {{ background: {FOND_CARTE}; border: 1px solid {BORDURE}; border-left: 6px solid {PRINCIPAL}; border-radius: 10px; padding: 0.8rem 1.2rem; margin-bottom: 0.8rem; }}
 .priorite p {{ font-size: 0.88rem; margin: 0.2rem 0; }}
-.pied {{ color: #A49DB3; font-size: 0.75rem; border-top: 1px solid {BORDURE}; margin-top: 2rem; padding-top: 0.6rem; }}
+.pied {{ color: #5D726E; font-size: 0.75rem; border-top: 1px solid {BORDURE}; margin-top: 2rem; padding-top: 0.6rem; }}
 </style>""", unsafe_allow_html=True)
 
 
@@ -69,7 +69,7 @@ def carte(zone, libelle, valeur, effectif, couleur=PRINCIPAL):
 def graphique(fig, constat, hauteur=380, zone=st):
     # fond transparent pour que le graphique prenne le noir de la page
     fig.update_layout(height=hauteur, margin=dict(l=10, r=10, t=50, b=10), plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-                      legend_title_text="", font=dict(family="Poppins, sans-serif", color=TEXTE), title_font=dict(color=ACCENT, size=15))
+                      legend_title_text="", font=dict(family="Poppins, sans-serif", color=TEXTE), title_font=dict(color=PRINCIPAL, size=15))
     fig.update_xaxes(gridcolor=BORDURE, zerolinecolor=BORDURE)
     fig.update_yaxes(gridcolor=BORDURE, zerolinecolor=BORDURE)
     zone.plotly_chart(fig, width="stretch")
@@ -91,7 +91,7 @@ tables = donnees()
 tous_les_mois = tables["calendrier"]["mois"].tolist()
 
 # filtres, changer de version remet tous les filtres à leur valeur par défaut
-st.sidebar.markdown(f"<b style='color:{ACCENT}'>TOGO AI LAB</b><br><b style='color:{PRINCIPAL};font-size:1.2rem'>Services publics numériques</b>", unsafe_allow_html=True)
+st.sidebar.markdown(f"<b style='color:#B8860B'>TOGO AI LAB</b><br><b style='color:{PRINCIPAL};font-size:1.2rem'>Services publics numériques</b>", unsafe_allow_html=True)
 version = st.session_state.get("version_filtres", 0)
 debut, fin = st.sidebar.select_slider("Période", options=tous_les_mois, value=(tous_les_mois[0], tous_les_mois[-1]), key=f"periode_{version}")
 regions = st.sidebar.multiselect("Région", sorted(tables["transactions"]["region"].unique()), placeholder="Toutes", key=f"regions_{version}")
@@ -200,7 +200,7 @@ elif vue == "Qualité de service":
     fig = go.Figure()
     for _, ligne in delais.iterrows():
         fig.add_trace(go.Scatter(x=[ligne["cible"], ligne["reel"]], y=[ligne["nom_service"]] * 2, mode="lines",
-                                 line=dict(color="#4B4458", width=3), showlegend=False, hoverinfo="skip"))
+                                 line=dict(color="#B8C4C2", width=3), showlegend=False, hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=delais["cible"], y=delais["nom_service"], mode="markers", name="délai cible", marker=dict(color=ALERTE, size=11)))
     fig.add_trace(go.Scatter(x=delais["reel"], y=delais["nom_service"], mode="markers", name="délai médian réel", marker=dict(color=PRINCIPAL, size=11)))
     fig.update_layout(title=f"Délai cible et délai réel par service (jours), n = {nombre(len(terminees), 0)}")
@@ -214,7 +214,7 @@ elif vue == "Qualité de service":
     couleurs = structures["ecart"].map({"en dessous": ALERTE, "au-dessus": PRINCIPAL}).fillna(GRIS)
     fig = go.Figure(go.Scatter(x=structures["taux"], y=structures["structure_id"], mode="markers", marker=dict(color=couleurs, size=9),
                                error_x=dict(type="data", symmetric=False, array=structures["ic_haut"] - structures["taux"],
-                                            arrayminus=structures["taux"] - structures["ic_bas"], color="#4B4458")))
+                                            arrayminus=structures["taux"] - structures["ic_bas"], color="#B8C4C2")))
     fig.add_vline(x=taux_global, line_dash="dash", line_color=ACCENT)
     fig.update_layout(title=f"Démarches terminées par structure (%), intervalle à 95 %, moyenne {nombre(taux_global, 1, ' %')}")
     fig.update_yaxes(tickfont=dict(size=9))
@@ -350,7 +350,7 @@ elif vue == "Recommandations":
     # une carte par priorité, avec sa couleur sur le bord gauche
     for i, (titre, pilote, couleur, base, action, cible) in enumerate(priorites, 1):
         st.markdown(f"""<div class="priorite" style="border-left-color:{couleur}"><b style="color:{PRINCIPAL}">Priorité {i} · {titre}</b>
-<p style="color:#A49DB3">Pilote · {pilote}</p><p><b>Constat.</b> {base}</p><p><b>Action.</b> {action}</p><p><b>Cible proposée.</b> {cible}</p></div>""",
+<p style="color:#5D726E">Pilote · {pilote}</p><p><b>Constat.</b> {base}</p><p><b>Action.</b> {action}</p><p><b>Cible proposée.</b> {cible}</p></div>""",
                     unsafe_allow_html=True)
     precision("Ces recommandations s'appuient sur des associations observées dans des données fictives, pas sur des causes prouvées.",
               "notebooks/analyses.ipynb.")
