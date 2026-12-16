@@ -58,12 +58,15 @@ pip install -r requirements.txt
 
 ## Reproduction
 
-Ouvrir et exécuter le notebook d'exploration depuis le dossier notebooks.
+Depuis la racine du projet, lancer d'abord le nettoyage puis le notebook d'exploration.
 
 ```bash
+python src/nettoyage.py
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace exploration.ipynb
 ```
+
+Le nettoyage écrit les tables propres dans data/processed et le journal dans docs/journal_transformations.csv.
 
 ## Livrables
 
