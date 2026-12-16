@@ -26,7 +26,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Mesurer le passage des démarches vers les canaux sans guichet |
 | Définition | Part des transactions soumises par Web, Mobile ou USSD |
-| Formule | transactions Web, Mobile ou USSD / transactions × 100 |
+| Formule | transactions Web, Mobile ou USSD / transactions x 100 |
 | Numérateur | 3 276 |
 | Dénominateur | 4 200 |
 | Unité | % |
@@ -42,7 +42,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Comparer l'usage entre territoires de tailles différentes |
 | Définition | Transactions de la période rapportées à la population estimée |
-| Formule | transactions / population estimée × 100 000 |
+| Formule | transactions / population estimée x 100 000 |
 | Numérateur | 4 200 |
 | Dénominateur | 10 000 957 habitants |
 | Unité | transactions pour 100 000 habitants sur deux ans |
@@ -58,7 +58,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Savoir quelle part des démarches va jusqu'au bout |
 | Définition | Part des transactions au statut Terminée |
-| Formule | transactions terminées / transactions × 100 |
+| Formule | transactions terminées / transactions x 100 |
 | Numérateur | 2 754 |
 | Dénominateur | 4 200 |
 | Unité | % |
@@ -75,7 +75,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Vérifier que les démarches abouties sont traitées dans le délai promis |
 | Définition | Part des transactions terminées dont le délai de traitement ne dépasse pas le délai cible du service |
-| Formule | terminées dans le délai / terminées dont le délai est connu × 100 |
+| Formule | terminées dans le délai / terminées dont le délai est connu x 100 |
 | Numérateur | 1 050 |
 | Dénominateur | 2 749 |
 | Unité | % |
@@ -91,7 +91,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Mesurer le besoin d'assistance des usagers |
 | Définition | Nombre de tickets ouverts rapporté au nombre de transactions |
-| Formule | tickets / transactions × 100 |
+| Formule | tickets / transactions x 100 |
 | Numérateur | 1 450 |
 | Dénominateur | 4 200 |
 | Unité | tickets pour 100 transactions |
@@ -107,7 +107,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Suivre la rapidité de l'assistance |
 | Définition | Médiane du nombre de jours entre l'ouverture et la clôture d'un ticket |
-| Formule | médiane de (date de clôture − date d'ouverture) |
+| Formule | médiane de (date de clôture - date d'ouverture) |
 | Numérateur | sans objet |
 | Dénominateur | 1 223 tickets clôturés |
 | Unité | jours |
@@ -123,7 +123,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Mesurer l'expérience des usagers |
 | Définition | Part des réponses avec une satisfaction globale de 4 ou 5 sur 5 |
-| Formule | réponses notées 4 ou 5 / réponses avec une note valide × 100 |
+| Formule | réponses notées 4 ou 5 / réponses avec une note valide x 100 |
 | Numérateur | 534 |
 | Dénominateur | 1 243 |
 | Unité | % |
@@ -139,7 +139,7 @@ Le volume de transactions, le taux de rejet, le taux d'abandon et le coût par i
 |---|---|
 | Objectif | Savoir quelle part des personnes touchées passe à l'action |
 | Définition | Clics ou inscriptions rapportés aux personnes touchées |
-| Formule | somme des clics ou inscriptions / somme des personnes touchées × 100 |
+| Formule | somme des clics ou inscriptions / somme des personnes touchées x 100 |
 | Numérateur | 70 099 |
 | Dénominateur | 847 149 |
 | Unité | % |

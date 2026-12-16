@@ -2,29 +2,25 @@
 
 Test pratique Data Analyst, Togo AI Lab, 2026. Réalisé par NEKE Manuella Yayra Adjogan, remis le 16 décembre 2026.
 
-> Les données utilisées sont **synthétiques et fictives**. Elles ne constituent pas des statistiques officielles sur le Togo.
+> Les données utilisées sont synthétiques et fictives. Elles ne constituent pas des statistiques officielles sur le Togo.
 
 ## Arborescence
 
-```
-TestDataAnalyst/
-├── data/
-│   ├── raw/            8 CSV bruts fournis, jamais modifiés
-│   └── processed/      tables nettoyées produites par les scripts
-├── src/                nettoyage, modèle et KPI, à exécuter dans l'ordre
-├── notebooks/          exploration et analyses commentées
-├── dashboard/          tableau de bord Streamlit
-├── docs/               cadrage, dictionnaire, journal, modèle, fiches KPI
-├── outputs/
-│   ├── audit/          inventaire, profilage, contrôles qualité
-│   ├── modele/         contrôles du modèle
-│   ├── kpi/            tables de KPI calculés
-│   ├── analyses/       tables des analyses approfondies
-│   └── figures/        visualisations exportées
-├── presentation/       PowerPoint de restitution
-├── note_synthese/      note de synthèse en Word et PDF
-└── requirements.txt
-```
+| Dossier | Contenu |
+|---|---|
+| data/raw | les 8 fichiers CSV fournis, jamais modifiés |
+| data/processed | tables nettoyées produites par les scripts |
+| src | nettoyage, modèle et KPI, à exécuter dans l'ordre |
+| notebooks | exploration et analyses commentées |
+| dashboard | tableau de bord Streamlit |
+| docs | cadrage, dictionnaire, journal, modèle, fiches KPI |
+| outputs/audit | inventaire, profilage, contrôles qualité |
+| outputs/modele | contrôles du modèle |
+| outputs/kpi | tables de KPI calculés |
+| outputs/analyses | tables des analyses approfondies |
+| outputs/figures | graphiques exportés |
+| presentation | PowerPoint de restitution |
+| note_synthese | note de synthèse en Word et PDF |
 
 ## Données sources
 

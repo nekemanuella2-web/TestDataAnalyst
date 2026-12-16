@@ -113,8 +113,8 @@ f = filtrer(tables, mois, regions, services, canaux)
 transactions, tickets, enquete, campagnes, communes = f["transactions"], f["tickets"], f["enquete"], f["campagnes"], f["communes"]
 
 # en-tête de la page
-st.markdown(f"""<div class="bandeau"><div class="surtitre">Togo AI Lab · Services publics numériques</div>
-<h1>Tableau de bord</h1><div class="periode">Période {debut} à {fin} · données fictives, à ne pas présenter comme des statistiques officielles</div></div>""", unsafe_allow_html=True)
+st.markdown(f"""<div class="bandeau"><div class="surtitre">Togo AI Lab, services publics numériques</div>
+<h1>Tableau de bord</h1><div class="periode">Période {debut} à {fin}, données fictives, à ne pas présenter comme des statistiques officielles</div></div>""", unsafe_allow_html=True)
 
 # seule la vue choisie est calculée
 vue = st.segmented_control("Vue", VUES, default=VUES[0], label_visibility="collapsed") or VUES[0]
@@ -350,8 +350,8 @@ elif vue == "Recommandations":
     ]
     # une carte par priorité
     for i, (titre, pilote, base, action, cible) in enumerate(priorites, 1):
-        st.markdown(f"""<div class="priorite"><b style="color:{TEXTE}">Priorité {i} · {titre}</b>
-<p style="color:#8A8F8C">Pilote · {pilote}</p><p><b>Constat.</b> {base}</p><p><b>Action.</b> {action}</p><p><b>Cible proposée.</b> {cible}</p></div>""",
+        st.markdown(f"""<div class="priorite"><b style="color:{TEXTE}">Priorité {i}. {titre}</b>
+<p style="color:#8A8F8C">Pilote : {pilote}</p><p><b>Constat.</b> {base}</p><p><b>Action.</b> {action}</p><p><b>Cible proposée.</b> {cible}</p></div>""",
                     unsafe_allow_html=True)
     precision("Ces recommandations s'appuient sur des associations observées dans des données fictives, pas sur des causes prouvées.",
               "notebooks/analyses.ipynb.")
@@ -363,10 +363,10 @@ elif vue == "Méthodologie":
     st.markdown("""| Indicateur | Formule |
 |---|---|
 | Part des canaux numériques | transactions Web, Mobile ou USSD / transactions |
-| Transactions pour 100 000 habitants | transactions / population × 100 000 |
+| Transactions pour 100 000 habitants | transactions / population x 100 000 |
 | Taux d'aboutissement | transactions terminées / transactions |
 | Respect du délai cible | terminées dans le délai / terminées dont le délai est connu |
-| Tickets pour 100 transactions | tickets / transactions × 100 |
+| Tickets pour 100 transactions | tickets / transactions x 100 |
 | Délai médian de résolution | médiane des jours entre ouverture et clôture |
 | Taux de satisfaction | réponses notées 4 ou 5 / réponses valides |
 | Taux de conversion des campagnes | inscriptions / personnes touchées |""")
@@ -388,4 +388,4 @@ elif vue == "Méthodologie":
     precision("Chaque taux est le rapport de deux sommes, jamais une moyenne de taux.", "docs/fiches_kpi.md et docs/modele_donnees.md.")
 
 # pied de page commun à toutes les vues
-st.markdown('<div class="pied">Togo AI Lab · Test Data Analyst 2026 · réalisé par NEKE Manuella Yayra Adjogan · données fictives</div>', unsafe_allow_html=True)
+st.markdown('<div class="pied">Togo AI Lab, Test Data Analyst 2026, réalisé par NEKE Manuella Yayra Adjogan, données fictives</div>', unsafe_allow_html=True)
