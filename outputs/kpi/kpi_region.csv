@@ -1,0 +1,7 @@
+﻿region;transactions;part_numerique_pct;taux_aboutissement_pct;taux_rejet_pct;taux_abandon_pct;respect_delai_cible_pct;tickets;delai_median_resolution_jours;reponses_valides;taux_satisfaction_pct;campagnes;taux_conversion_pct;cout_par_inscription_fcfa;tickets_pour_100_transactions;population;transactions_pour_100000_habitants
+Centrale;640;79.8;65.3;11.4;8.0;39.1;254;23.0;181;42.5;14.0;9.2;1660.0;39.7;1749792.0;36.6
+Kara;1021;76.8;64.4;11.8;7.5;37.3;329;22.0;293;41.0;15.0;6.9;3321.0;32.2;2640455.0;38.7
+Maritime;819;79.9;66.8;12.2;6.8;37.7;264;20.0;242;54.1;19.0;9.3;2157.0;32.2;1973967.0;41.5
+Non renseigné;28;85.7;67.9;10.7;3.6;57.9;5;21.0;22;45.5;;;;17.9;;
+Plateaux;946;77.0;66.1;10.9;6.7;36.8;316;21.5;279;37.6;16.0;7.7;3157.0;33.4;2150879.0;44.0
+Savanes;746;77.1;65.3;12.2;5.4;40.2;282;20.5;226;40.3;20.0;7.6;3215.0;37.8;1485864.0;50.2
