@@ -37,11 +37,7 @@ Le catalogue, les structures et le référentiel des communes servent de tables 
 ## Limites
 
 L'identifiant usager ne permet pas de relier l'enquête aux transactions, car un même usager apparaît dans plusieurs communes. Les tickets n'ont pas de numéro de transaction. La satisfaction et les tickets seront donc comparés aux transactions par service ou par région, pas ligne par ligne.
-
 La commune d'une transaction est celle de l'usager et non celle de la structure qui l'a traitée.
-
 La connectivité n'a été mesurée qu'une fois par commune, à des années différentes, donc les comparaisons restent approximatives.
-
 On ne peut pas attribuer une hausse d'usage aux campagnes, faute de groupe de comparaison.
-
 La distance à Lomé est incohérente et ne sera pas utilisée.
