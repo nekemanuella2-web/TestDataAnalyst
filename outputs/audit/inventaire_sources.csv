@@ -1,9 +1,9 @@
-﻿fichier;lignes;colonnes;granularite;cle;cle_unique;doublons_exacts;doublons_cle;date_min;date_max
-transactions_usagers.csv;4218;12;une transaction;transaction_id;False;16;18;2025-01-01;2026-12-01
-catalogue_services_numeriques.csv;12;8;un service;service_id;True;0;0;2021-01-16;2025-02-05
-structures_publiques.csv;50;8;une structure;structure_id;True;0;0;2019-01-16;2024-12-31
-referentiel_territorial.csv;100;7;une commune;commune_id;True;0;0;;
-couverture_connectivite.csv;100;6;une commune, une seule année de mesure;commune_id;True;0;0;;
-tickets_assistance.csv;1450;11;un ticket;ticket_id;True;0;0;2025-01-01;2026-12-01
-enquete_satisfaction.csv;1250;10;une réponse;reponse_id;True;0;0;2025-01-01;2026-11-30
-campagnes_sensibilisation.csv;90;10;une campagne;campagne_id;True;0;0;2025-01-06;2026-11-27
+﻿fichier;lignes;colonnes;cle;cle_unique;doublons_exacts;doublons_cle;date_min;date_max
+transactions_usagers;4218;12;transaction_id;False;16;18;2025-01-01;2026-12-01
+catalogue_services_numeriques;12;8;service_id;True;0;0;2021-01-16;2025-02-05
+structures_publiques;50;8;structure_id;True;0;0;2019-01-16;2024-12-31
+referentiel_territorial;100;7;commune_id;True;0;0;;
+couverture_connectivite;100;6;commune_id;True;0;0;;
+tickets_assistance;1450;11;ticket_id;True;0;0;2025-01-01;2026-12-01
+enquete_satisfaction;1250;10;reponse_id;True;0;0;2025-01-01;2026-11-30
+campagnes_sensibilisation;90;10;campagne_id;True;0;0;2025-01-06;2026-11-27
