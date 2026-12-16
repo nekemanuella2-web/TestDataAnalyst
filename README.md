@@ -74,6 +74,17 @@ Le contrôle du modèle ajoute la table calendrier et écrit ses résultats dans
 Le calcul des KPI écrit ses tables dans outputs/kpi, les fiches sont dans docs/fiches_kpi.md.
 Le notebook d'analyses écrit ses tables dans outputs/analyses et ses figures dans outputs/figures.
 
+## Tableau de bord
+
+Depuis la racine du projet, une fois le nettoyage et le calcul des KPI faits.
+
+```bash
+streamlit run dashboard/app.py
+```
+
+L'application s'ouvre dans le navigateur à l'adresse http://localhost:8501. Elle propose cinq vues et des filtres de période, région, service et canal.
+La commande python dashboard/controle.py vérifie que, sans filtre, les KPI du tableau de bord sont égaux à ceux de outputs/kpi/kpi_global.csv.
+
 ## Livrables
 
 _À compléter au fil des étapes._
