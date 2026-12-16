@@ -17,30 +17,46 @@ ENCRE = "#16302C"
 GRIS = "#8A9A97"
 COULEURS = [SARCELLE, OR, TURQUOISE, ORANGE, VIOLET]
 ORDRE_STATUTS = ["Terminée", "En cours", "Rejetée", "Abandonnée"]
+VUES = ["Vue exécutive", "Adoption et transactions", "Qualité de service", "Expérience et territoires",
+        "Campagnes de sensibilisation", "Recommandations", "Méthodologie"]
+
+st.markdown(f"""<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+html, body, [class*="css"], div[data-testid="stMarkdownContainer"] {{ font-family: 'Poppins', sans-serif; }}
+.block-container {{ padding: 1rem 2.25rem 3rem; max-width: 100%; }}
+header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
+div[data-testid="stToolbar"], div[data-testid="stDecoration"] {{ display: none; }}
+div[data-testid="stSidebarCollapsedControl"], button[data-testid="stExpandSidebarButton"] {{ visibility: visible; z-index: 1000; }}
+.bandeau {{ background: {SARCELLE}; border-bottom: 4px solid {OR}; border-radius: 10px; padding: 1.1rem 1.6rem; margin-bottom: 0.8rem; }}
+.bandeau .surtitre {{ color: {OR}; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }}
+.bandeau h1 {{ color: white; font-size: 1.8rem; font-weight: 700; margin: 0.2rem 0; padding: 0; }}
+.bandeau .periode {{ color: #D8E3E1; font-size: 0.85rem; }}
+div[data-testid="stButtonGroup"] button {{ border-radius: 8px !important; }}
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] {{ background: {SARCELLE} !important; color: white !important; }}
+div[data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] p {{ color: white !important; }}
+.position {{ color: #5D726E; font-size: 0.8rem; font-style: italic; margin: 0.2rem 0 1rem; }}
+.position strong {{ color: {SARCELLE}; font-style: normal; }}
+.carte-kpi {{ background: white; border: 1px solid #D8E3E1; border-top: 4px solid {SARCELLE}; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; min-height: 120px; }}
+.carte-kpi .valeur {{ font-size: 1.7rem; font-weight: 700; }}
+.carte-kpi .libelle {{ color: {ENCRE}; font-size: 0.85rem; font-weight: 600; }}
+.carte-kpi .effectif {{ color: #5D726E; font-size: 0.75rem; }}
+.encart {{ border-radius: 8px; padding: 0.6rem 1rem; margin: -0.3rem 0 1.2rem; font-size: 0.88rem; color: {ENCRE}; }}
+.encart.constat {{ background: #E0EFEA; border-left: 4px solid {SARCELLE}; }}
+.encart.precision {{ background: #FFF6DB; border-left: 4px solid {OR}; }}
+.encart.vigilance {{ background: #FBE7DE; border-left: 4px solid {ORANGE}; }}
+.source {{ color: #5D726E; font-size: 0.78rem; border-top: 1px solid #D8E3E1; margin-top: 1.5rem; padding-top: 0.5rem; }}
+.priorite {{ background: white; border: 1px solid #D8E3E1; border-left: 6px solid {SARCELLE}; border-radius: 10px; padding: 0.9rem 1.2rem; margin-bottom: 0.8rem; }}
+.priorite .badge {{ display: inline-block; color: white; font-size: 0.75rem; font-weight: 700; border-radius: 6px; padding: 0.15rem 0.6rem; margin-right: 0.6rem; }}
+.priorite .titre {{ color: {SARCELLE}; font-weight: 700; font-size: 1.05rem; }}
+.priorite .pilote {{ color: #5D726E; font-size: 0.8rem; font-weight: 600; margin: 0.2rem 0 0.4rem; }}
+.priorite p {{ color: {ENCRE}; font-size: 0.88rem; margin: 0.2rem 0; }}
+.pied {{ color: #5D726E; font-size: 0.75rem; border-top: 1px solid #D8E3E1; margin-top: 2rem; padding-top: 0.6rem; }}
+</style>""", unsafe_allow_html=True)
 
 
 @st.cache_data
 def donnees():
     return charger()
-
-
-st.markdown(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
-html, body, [class*="css"], div[data-testid="stMarkdownContainer"] {{ font-family: 'Poppins', sans-serif; }}
-.block-container {{ padding: 1.5rem 2.25rem 3rem; max-width: 100%; }}
-.bandeau {{ background: {SARCELLE}; border-bottom: 4px solid {OR}; border-radius: 10px; padding: 1.1rem 1.6rem; margin-bottom: 1.2rem; }}
-.bandeau .surtitre {{ color: {OR}; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }}
-.bandeau h1 {{ color: white; font-size: 1.8rem; font-weight: 700; margin: 0.2rem 0; padding: 0; }}
-.bandeau .periode {{ color: #D8E3E1; font-size: 0.85rem; }}
-.carte-kpi {{ background: white; border: 1px solid #D8E3E1; border-top: 4px solid {SARCELLE}; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 0.8rem; min-height: 120px; }}
-.carte-kpi .valeur {{ font-size: 1.7rem; font-weight: 700; }}
-.carte-kpi .libelle {{ color: {ENCRE}; font-size: 0.85rem; font-weight: 600; }}
-.carte-kpi .effectif {{ color: #5D726E; font-size: 0.75rem; }}
-.constats {{ background: white; border: 1px solid #D8E3E1; border-left: 5px solid {OR}; border-radius: 10px; padding: 0.9rem 1.3rem; margin: 0.5rem 0 1.2rem; }}
-.constats .titre {{ color: {SARCELLE}; font-weight: 700; margin-bottom: 0.3rem; }}
-.constats p {{ color: {ENCRE}; font-size: 0.9rem; margin: 0.25rem 0; }}
-.pied {{ color: #5D726E; font-size: 0.75rem; border-top: 1px solid #D8E3E1; margin-top: 2rem; padding-top: 0.6rem; }}
-</style>""", unsafe_allow_html=True)
 
 
 def mise_en_forme(fig, hauteur=380):
@@ -52,18 +68,6 @@ def mise_en_forme(fig, hauteur=380):
     return fig
 
 
-def carte_kpi(colonne, libelle, valeur, effectif, couleur=SARCELLE):
-    colonne.markdown(f"""<div class="carte-kpi" style="border-top-color:{couleur}">
-<div class="valeur" style="color:{couleur}">{valeur}</div>
-<div class="libelle">{libelle}</div>
-<div class="effectif">{effectif}</div></div>""", unsafe_allow_html=True)
-
-
-def constats(lignes):
-    texte = "".join(f"<p>{ligne}</p>" for ligne in lignes)
-    st.markdown(f"""<div class="constats"><div class="titre">Constats sur toute la période, sans filtre</div>{texte}</div>""", unsafe_allow_html=True)
-
-
 def nombre(valeur, decimales=1, unite=""):
     if valeur is None or pd.isna(valeur):
         return "n.d."
@@ -71,24 +75,56 @@ def nombre(valeur, decimales=1, unite=""):
     return texte + unite
 
 
-def definitions(texte):
-    with st.expander("Définitions et limites"):
-        st.markdown(texte)
+def carte_kpi(colonne, libelle, valeur, effectif, couleur=SARCELLE):
+    colonne.markdown(f"""<div class="carte-kpi" style="border-top-color:{couleur}">
+<div class="valeur" style="color:{couleur}">{valeur}</div>
+<div class="libelle">{libelle}</div>
+<div class="effectif">{effectif}</div></div>""", unsafe_allow_html=True)
+
+
+# encarts placés sous les graphiques
+def constat(texte, zone=st):
+    zone.markdown(f'<div class="encart constat"><strong>Constat.</strong> {texte}</div>', unsafe_allow_html=True)
+
+
+def precision(texte, zone=st):
+    zone.markdown(f'<div class="encart precision"><strong>Précision méthodologique.</strong> {texte}</div>', unsafe_allow_html=True)
+
+
+def vigilance(texte, zone=st):
+    zone.markdown(f'<div class="encart vigilance"><strong>Vigilance.</strong> {texte}</div>', unsafe_allow_html=True)
+
+
+def source(texte):
+    st.markdown(f'<div class="source"><strong>Source.</strong> {texte}</div>', unsafe_allow_html=True)
+
+
+def telecharger(df, nom, libelle, zone=st):
+    # UTF-8 avec BOM et points-virgules pour une ouverture directe dans Excel
+    zone.download_button(libelle, df.to_csv(sep=";", index=False).encode("utf-8-sig"), file_name=nom, mime="text/csv", icon=":material/download:")
+
+
+def graphique(fig, hauteur=380, zone=st):
+    zone.plotly_chart(mise_en_forme(fig, hauteur), width="stretch")
 
 
 tables = donnees()
 tous_les_mois = tables["calendrier"]["mois"].tolist()
 
-# filtres communs à toutes les vues
+# ---------------- filtres ----------------
 st.sidebar.markdown(f"<div style='color:{OR};font-weight:700;font-size:0.8rem;letter-spacing:0.06em'>TOGO AI LAB</div>"
                     f"<div style='color:{SARCELLE};font-weight:700;font-size:1.2rem'>Services publics numériques</div>", unsafe_allow_html=True)
-vue = st.sidebar.radio("Vue", ["Vue exécutive", "Adoption et transactions", "Qualité de service", "Expérience et territoires", "Campagnes de sensibilisation"])
 st.sidebar.divider()
-debut, fin = st.sidebar.select_slider("Période", options=tous_les_mois, value=(tous_les_mois[0], tous_les_mois[-1]))
+# changer ce numéro donne de nouvelles clés aux filtres, qui reviennent alors à leur valeur par défaut
+version = st.session_state.get("version_filtres", 0)
+debut, fin = st.sidebar.select_slider("Période", options=tous_les_mois, value=(tous_les_mois[0], tous_les_mois[-1]), key=f"periode_{version}")
 mois = tous_les_mois[tous_les_mois.index(debut): tous_les_mois.index(fin) + 1]
-regions = st.sidebar.multiselect("Région", sorted(tables["transactions"]["region"].unique()), placeholder="Toutes")
-services = st.sidebar.multiselect("Service", sorted(tables["services"]["nom_service"]), placeholder="Tous")
-canaux = st.sidebar.multiselect("Canal de soumission", sorted(tables["transactions"]["canal"].unique()), placeholder="Tous")
+regions = st.sidebar.multiselect("Région", sorted(tables["transactions"]["region"].unique()), placeholder="Toutes", key=f"regions_{version}")
+services = st.sidebar.multiselect("Service", sorted(tables["services"]["nom_service"]), placeholder="Tous", key=f"services_{version}")
+canaux = st.sidebar.multiselect("Canal de soumission", sorted(tables["transactions"]["canal"].unique()), placeholder="Tous", key=f"canaux_{version}")
+if st.sidebar.button("Réinitialiser les filtres", icon=":material/refresh:", width="stretch"):
+    st.session_state["version_filtres"] = version + 1
+    st.rerun()
 st.sidebar.caption("Décembre 2026 est incomplet. Il compte dans les totaux mais pas dans les courbes mensuelles.")
 
 f = filtrer(tables, mois, regions, services, canaux)
@@ -98,15 +134,38 @@ enquete = f["enquete"]
 campagnes = f["campagnes"]
 communes = f["communes"]
 
-st.markdown(f"""<div class="bandeau"><div class="surtitre">Togo AI Lab · Services publics numériques</div>
-<h1>{vue}</h1><div class="periode">Période {debut} à {fin} · données fictives, à ne pas présenter comme des statistiques officielles</div></div>""", unsafe_allow_html=True)
 
-if len(transactions) == 0:
+# ---------------- navigation ----------------
+def changer_vue(pas):
+    actuelle = st.session_state.get("vue_active", 0)
+    if not isinstance(actuelle, int):
+        actuelle = 0
+    st.session_state["vue_active"] = min(max(actuelle + pas, 0), len(VUES) - 1)
+
+
+if "vue_active" not in st.session_state:
+    st.session_state["vue_active"] = 0
+choix = st.session_state["vue_active"] if isinstance(st.session_state["vue_active"], int) else 0
+
+st.markdown(f"""<div class="bandeau"><div class="surtitre">Togo AI Lab · Services publics numériques</div>
+<h1>{VUES[choix]}</h1><div class="periode">Période {debut} à {fin} · données fictives, à ne pas présenter comme des statistiques officielles</div></div>""", unsafe_allow_html=True)
+
+gauche, milieu, droite = st.columns([0.5, 20, 0.5])
+gauche.button("◀", key="vue_precedente", on_click=changer_vue, args=(-1,), help="Vue précédente", width="stretch")
+# seule la vue choisie est calculée, ce qui garde l'application rapide
+choix = milieu.segmented_control("Vue", options=list(range(len(VUES))), format_func=lambda i: VUES[i],
+                                 key="vue_active", label_visibility="collapsed")
+droite.button("▶", key="vue_suivante", on_click=changer_vue, args=(1,), help="Vue suivante", width="stretch")
+choix = choix if isinstance(choix, int) else 0
+vue = VUES[choix]
+st.markdown(f'<div class="position">{vue} · vue <strong>{choix + 1}</strong> / {len(VUES)}</div>', unsafe_allow_html=True)
+
+if len(transactions) == 0 and vue not in ["Recommandations", "Méthodologie"]:
     st.warning("Aucune transaction ne correspond aux filtres choisis.")
     st.stop()
 
 
-# ---------------- Vue exécutive ----------------
+# ---------------- 1. vue exécutive ----------------
 if vue == "Vue exécutive":
     valeurs = kpi(f)
     unites = {
@@ -123,21 +182,20 @@ if vue == "Vue exécutive":
     for i, (colonne, (nom, (valeur, n))) in enumerate(zip(colonnes, valeurs.items())):
         unite, decimales, base = unites[nom]
         carte_kpi(colonne, nom, nombre(valeur, decimales, unite), f"n = {nombre(n, 0)} {base}", COULEURS[i % 4])
-
-    constats([
-        "Huit démarches sur dix passent par un canal numérique, mais cette part ne progresse pas entre 2025 et 2026.",
-        "Seules 38 % des démarches terminées respectent leur délai cible. Le délai réel est d'environ quatre jours pour tous les services, ce sont les cibles à un jour qui sont hors d'atteinte.",
-        "Un ticket critique attend vingt jours, autant qu'un ticket de priorité faible.",
-        "Moins d'un usager sur deux est satisfait. La région Maritime est la seule nettement au-dessus de la moyenne.",
-    ])
+    respect = valeurs["Respect du délai cible"][0]
+    constat(f"{nombre(valeurs['Part des canaux numériques'][0], 0)} % des démarches passent par un canal numérique, mais seules "
+            f"{nombre(respect, 0)} % des démarches terminées respectent leur délai cible et {nombre(valeurs['Taux de satisfaction'][0], 0)} % des usagers sont satisfaits.")
 
     par_mois = transactions[transactions["mois_complet"]].groupby("mois").size().reset_index(name="transactions")
     fig = px.line(par_mois, x="mois", y="transactions", markers=True, color_discrete_sequence=[SARCELLE],
                   title=f"Transactions par mois, mois complets, n = {nombre(par_mois['transactions'].sum(), 0)}")
     fig.update_yaxes(rangemode="tozero")
-    st.plotly_chart(mise_en_forme(fig), width="stretch")
+    graphique(fig)
+    if len(par_mois):
+        constat(f"En moyenne {nombre(par_mois['transactions'].mean(), 0)} transactions par mois, entre {par_mois['transactions'].min()} et "
+                f"{par_mois['transactions'].max()}. Le volume ne montre pas de tendance nette.")
 
-    # alertes, un groupe est signalé si tout son intervalle de confiance est hors du taux global
+    # un groupe est signalé si tout son intervalle de confiance est hors du taux global
     st.subheader("Alertes")
     alertes = []
     controles = [
@@ -161,24 +219,27 @@ if vue == "Vue exécutive":
                 "n": int(ligne["n"]),
             })
     if alertes:
-        st.dataframe(pd.DataFrame(alertes), hide_index=True, width="stretch")
+        alertes = pd.DataFrame(alertes)
+        st.dataframe(alertes, hide_index=True, width="stretch")
+        vigilance(f"{len(alertes)} groupe(s) nettement hors norme avec les filtres choisis. Une alerte invite à regarder de plus près, elle ne prouve pas une cause.")
+        telecharger(alertes, "alertes.csv", "Télécharger les alertes")
     else:
         st.info("Aucun groupe nettement hors norme avec les filtres choisis.")
-
-    definitions("""Les huit indicateurs sont ceux de docs/fiches_kpi.md. Chaque taux est le rapport de deux sommes, jamais une moyenne de taux.
-Une alerte est levée quand tout l'intervalle de confiance de Wilson à 95 % d'un groupe est au-dessus ou en dessous du taux global. Les groupes de moins de 30 cas ne sont pas signalés. Une alerte invite à regarder de plus près, elle ne prouve pas une cause.
-Les filtres de service et de canal ne s'appliquent pas aux campagnes, qui n'ont ni l'un ni l'autre. Le filtre de canal ne s'applique qu'aux transactions.
-Le nombre de transactions par commune ne suit pas la population, le taux pour 100 000 habitants reflète donc surtout la taille de la population.""")
+    precision("Une alerte est levée quand tout l'intervalle de confiance de Wilson à 95 % d'un groupe est au-dessus ou en dessous du taux global. "
+              "Les groupes de moins de 30 cas ne sont pas signalés. Les filtres de service et de canal ne s'appliquent pas aux campagnes.")
+    source("transactions, tickets, enquête et campagnes nettoyés (data/processed), formules de docs/fiches_kpi.md.")
 
 
-# ---------------- Adoption et transactions ----------------
+# ---------------- 2. adoption et transactions ----------------
 elif vue == "Adoption et transactions":
     gauche, droite = st.columns(2)
-
     par_mois = transactions[transactions["mois_complet"]].groupby("mois").size().reset_index(name="transactions")
     fig = px.bar(par_mois, x="mois", y="transactions", color_discrete_sequence=[SARCELLE],
                  title=f"Transactions par mois, mois complets, n = {nombre(par_mois['transactions'].sum(), 0)}")
-    gauche.plotly_chart(mise_en_forme(fig), width="stretch")
+    graphique(fig, zone=gauche)
+    if len(par_mois):
+        pic = par_mois.loc[par_mois["transactions"].idxmax()]
+        constat(f"Le mois le plus chargé est {pic['mois']} avec {pic['transactions']} transactions, pour une moyenne de {nombre(par_mois['transactions'].mean(), 0)}.", gauche)
 
     # le dernier trimestre 2026 est incomplet, on le retire de la tendance
     complets = transactions[transactions["mois_complet"] & (transactions["trimestre"] != "2026-T4")]
@@ -187,14 +248,20 @@ elif vue == "Adoption et transactions":
     fig = px.line(par_trimestre, x="trimestre", y="part", markers=True, color_discrete_sequence=[SARCELLE],
                   title=f"Part des canaux numériques par trimestre (%), n = {nombre(par_trimestre['count'].sum(), 0)}")
     fig.update_yaxes(range=[0, 100], title="%")
-    droite.plotly_chart(mise_en_forme(fig), width="stretch")
+    graphique(fig, zone=droite)
+    if len(par_trimestre) > 1:
+        premier, dernier = par_trimestre.iloc[0], par_trimestre.iloc[-1]
+        constat(f"La part du numérique passe de {nombre(premier['part'], 1, ' %')} en {premier['trimestre']} à {nombre(dernier['part'], 1, ' %')} "
+                f"en {dernier['trimestre']}. Sur toute la période, l'écart entre 2025 et 2026 n'est pas significatif.", droite)
 
     gauche, droite = st.columns(2)
     par_service = transactions.groupby("nom_service").size().reset_index(name="transactions").sort_values("transactions")
     fig = px.bar(par_service, x="transactions", y="nom_service", orientation="h", color_discrete_sequence=[SARCELLE],
                  title=f"Transactions par service, n = {nombre(len(transactions), 0)}")
     fig.update_yaxes(title="")
-    gauche.plotly_chart(mise_en_forme(fig, 450), width="stretch")
+    graphique(fig, 450, gauche)
+    constat(f"{par_service.iloc[-1]['nom_service']} est le service le plus utilisé ({par_service.iloc[-1]['transactions']} transactions), "
+            f"{par_service.iloc[0]['nom_service']} le moins utilisé ({par_service.iloc[0]['transactions']}).", gauche)
 
     statuts = transactions.groupby(["canal", "statut_transaction"]).size().reset_index(name="transactions")
     statuts["part"] = 100 * statuts["transactions"] / statuts.groupby("canal")["transactions"].transform("sum")
@@ -202,7 +269,11 @@ elif vue == "Adoption et transactions":
                  color_discrete_sequence=COULEURS, title="Statut des transactions par canal (%)")
     fig.update_yaxes(title="%")
     fig.update_xaxes(title="")
-    droite.plotly_chart(mise_en_forme(fig, 450), width="stretch")
+    graphique(fig, 450, droite)
+    terminees = statuts[statuts["statut_transaction"] == "Terminée"]
+    if len(terminees):
+        constat(f"La part de démarches terminées va de {nombre(terminees['part'].min(), 1, ' %')} à {nombre(terminees['part'].max(), 1, ' %')} "
+                "selon le canal. Le canal ne change presque pas l'issue d'une démarche.", droite)
 
     population = communes.groupby("region")["population_estimee"].sum()
     par_region = transactions[transactions["region"] != "Non renseigné"].groupby("region").size().to_frame("transactions")
@@ -212,22 +283,14 @@ elif vue == "Adoption et transactions":
                  title=f"Transactions pour 100 000 habitants par région, n = {nombre(par_region['transactions'].sum(), 0)}")
     fig.update_xaxes(title="transactions pour 100 000 habitants")
     fig.update_yaxes(title="")
-    st.plotly_chart(mise_en_forme(fig, 320), width="stretch")
-
-    constats([
-        "La part du numérique est stable, 77,5 % en 2025 et 78,5 % en 2026, sans écart réel.",
-        "Le Web arrive en tête devant le Mobile. Le guichet assisté garde encore une démarche sur cinq.",
-        "L'usage est réparti presque également entre les douze services.",
-        "Le nombre de transactions par commune ne suit pas la population, la comparaison entre régions est donc à lire avec prudence.",
-    ])
-
-    definitions("""Les canaux numériques sont le Web, le Mobile et l'USSD. Le guichet assisté est le seul canal non numérique.
-Les courbes ne gardent que les mois complets, décembre 2026 et le dernier trimestre 2026 en sont retirés.
-La commune d'une transaction est celle de l'usager et non celle de la structure. Les transactions sans commune ne sont pas réparties par région.
-Le nombre de transactions par commune ne suit pas la population, la comparaison pour 100 000 habitants est donc à lire avec prudence.""")
+    graphique(fig, 320)
+    precision("Le nombre de transactions par commune ne suit pas la population (corrélation proche de zéro). "
+              "Le taux pour 100 000 habitants reflète donc surtout la taille de la population et se lit avec prudence.")
+    telecharger(transactions.drop(columns=["nom_service"]), "transactions_filtrees.csv", "Télécharger les transactions filtrées")
+    source("transactions_usagers, référentiel territorial pour la population. La commune d'une transaction est celle de l'usager.")
 
 
-# ---------------- Qualité de service ----------------
+# ---------------- 3. qualité de service ----------------
 elif vue == "Qualité de service":
     terminees = transactions[transactions["est_terminee"] & transactions["delai_traitement_jours"].notna()]
     delais = terminees.groupby("nom_service").agg(
@@ -245,7 +308,11 @@ elif vue == "Qualité de service":
     fig.add_trace(go.Scatter(x=delais["reel"], y=delais["nom_service"], mode="markers", name="délai médian réel", marker=dict(color=SARCELLE, size=11)))
     fig.update_layout(title=f"Délai cible et délai réel par service (jours), n = {nombre(len(terminees), 0)}")
     fig.update_xaxes(title="jours")
-    gauche.plotly_chart(mise_en_forme(fig, 450), width="stretch")
+    graphique(fig, 450, gauche)
+    if len(delais):
+        depasses = (delais["reel"] > delais["cible"]).sum()
+        constat(f"Le délai médian réel est de {nombre(terminees['delai_traitement_jours'].median(), 0)} jours. "
+                f"Il dépasse la cible pour {depasses} service(s) sur {len(delais)}, surtout ceux qui promettent un jour.", gauche)
 
     respect, taux_global = taux_par(transactions, "nom_service", "delai_cible_respecte")
     respect = respect.sort_values("taux")
@@ -253,7 +320,10 @@ elif vue == "Qualité de service":
                  title=f"Respect du délai cible par service (%), global {nombre(taux_global, 1, ' %')}")
     fig.update_xaxes(title="%", range=[0, 100])
     fig.update_yaxes(title="")
-    droite.plotly_chart(mise_en_forme(fig, 450), width="stretch")
+    graphique(fig, 450, droite)
+    if len(respect):
+        constat(f"Le respect va de {nombre(respect.iloc[0]['taux'], 1, ' %')} pour {respect.iloc[0]['nom_service']} à "
+                f"{nombre(respect.iloc[-1]['taux'], 1, ' %')} pour {respect.iloc[-1]['nom_service']}. L'écart suit la cible plus que le service.", droite)
 
     structures, taux_global = taux_par(transactions, "structure_id", "est_terminee")
     structures = structures.sort_values("taux")
@@ -265,48 +335,57 @@ elif vue == "Qualité de service":
     fig.add_vline(x=taux_global, line_dash="dash", line_color="black")
     fig.update_xaxes(title="% de transactions terminées")
     fig.update_yaxes(title="", tickfont=dict(size=9))
-    st.plotly_chart(mise_en_forme(fig, 800), width="stretch")
+    graphique(fig, 800)
+    faibles = structures[structures["ecart"] == "en dessous"]
+    if len(faibles):
+        vigilance(f"{', '.join(faibles['structure_id'])} termine(nt) nettement moins de démarches que la moyenne "
+                  f"({', '.join(nombre(t, 1, ' %') for t in faibles['taux'])} contre {nombre(taux_global, 1, ' %')}).")
+    else:
+        constat("Aucune structure n'est nettement en dessous de la moyenne avec les filtres choisis.")
 
     gauche, droite = st.columns(2)
     issues = transactions.groupby("nom_service")[["est_rejetee", "est_abandonnee"]].mean().mul(100).reset_index()
-    issues = issues.rename(columns={"est_rejetee": "rejet", "est_abandonnee": "abandon"}).melt(id_vars="nom_service", var_name="issue", value_name="taux")
+    issues = issues.rename(columns={"est_rejetee": "rejet", "est_abandonnee": "abandon"})
+    pire_abandon = issues.sort_values("abandon").iloc[-1]
+    issues = issues.melt(id_vars="nom_service", var_name="issue", value_name="taux")
     fig = px.bar(issues, x="taux", y="nom_service", color="issue", barmode="group", orientation="h", color_discrete_sequence=[ORANGE, SARCELLE],
                  title=f"Rejets et abandons par service (%), n = {nombre(len(transactions), 0)}")
     fig.update_xaxes(title="%")
     fig.update_yaxes(title="")
-    gauche.plotly_chart(mise_en_forme(fig, 500), width="stretch")
+    graphique(fig, 500, gauche)
+    constat(f"{pire_abandon['nom_service']} a le plus d'abandons, {nombre(pire_abandon['abandon'], 1, ' %')}, "
+            f"contre {nombre(100 * transactions['est_abandonnee'].mean(), 1, ' %')} en moyenne.", gauche)
 
     categories = tickets.groupby("categorie_ticket").size().reset_index(name="tickets").sort_values("tickets")
     fig = px.bar(categories, x="tickets", y="categorie_ticket", orientation="h", color_discrete_sequence=[SARCELLE],
                  title=f"Tickets par catégorie, n = {nombre(len(tickets), 0)}")
     fig.update_yaxes(title="")
-    droite.plotly_chart(mise_en_forme(fig, 500), width="stretch")
+    graphique(fig, 500, droite)
+    if len(categories):
+        constat(f"{categories.iloc[-1]['categorie_ticket']} est la première cause de tickets, avec "
+                f"{nombre(100 * categories.iloc[-1]['tickets'] / len(tickets), 0)} % du total. Les catégories restent proches les unes des autres.", droite)
 
-    clotures = tickets[tickets["est_cloture"] & tickets["priorite"].isin(["Critique", "Haute", "Moyenne", "Faible"])]
+    ordre = ["Critique", "Haute", "Moyenne", "Faible"]
+    clotures = tickets[tickets["est_cloture"] & tickets["priorite"].isin(ordre)]
     fig = px.box(clotures, x="priorite", y="delai_resolution_jours", points=False, color_discrete_sequence=[SARCELLE],
-                 category_orders={"priorite": ["Critique", "Haute", "Moyenne", "Faible"]},
+                 category_orders={"priorite": ordre},
                  title=f"Délai de résolution des tickets par priorité (jours), n = {nombre(len(clotures), 0)}")
     fig.update_xaxes(title="")
     fig.update_yaxes(title="jours")
-    st.plotly_chart(mise_en_forme(fig), width="stretch")
-
-    constats([
-        "Le délai réel médian est de quatre jours pour onze services sur douze, alors que les cibles vont de un à sept jours.",
-        "Les quatre services avec une cible à un jour la respectent dans 13 à 19 % des cas seulement.",
-        "Les structures STR014 et STR035 terminent à peine une démarche sur deux, contre 65,6 % en moyenne.",
-        "La priorité d'un ticket ne change pas son délai de résolution, environ trois semaines.",
-    ])
-
-    definitions("""Le respect du délai cible ne porte que sur les transactions terminées dont le délai est connu. Le délai réel est d'environ quatre jours pour tous les services, l'écart vient donc surtout de la cible.
-Le motif d'un rejet et l'étape d'un abandon ne sont pas connus.
-Le délai de résolution est recalculé à partir des dates d'ouverture et de clôture, car la colonne d'origine notée en heures contient des jours. Les tickets en attente n'ont pas de date de clôture et sont exclus. La priorité Urgente, avec 4 tickets, n'est pas affichée.
-Un ticket n'est relié à aucune transaction. Le filtre de canal ne s'applique pas aux tickets.""")
+    graphique(fig)
+    medianes = clotures.groupby("priorite")["delai_resolution_jours"].median()
+    if "Critique" in medianes and "Faible" in medianes:
+        vigilance(f"Un ticket critique est résolu en {nombre(medianes['Critique'], 0)} jours en médiane, un ticket faible en "
+                  f"{nombre(medianes['Faible'], 0)} jours. La priorité n'est pas appliquée en pratique.")
+    precision("Le respect du délai cible ne porte que sur les démarches terminées dont le délai est connu. Le délai des tickets est recalculé "
+              "à partir des dates, car la colonne notée en heures contient des jours. Les tickets en attente sont exclus. Le filtre de canal ne s'applique pas aux tickets.")
+    source("transactions_usagers, catalogue des services pour les délais cibles, tickets_assistance.")
 
 
-# ---------------- Expérience et territoires ----------------
+# ---------------- 4. expérience et territoires ----------------
 elif vue == "Expérience et territoires":
     gauche, droite = st.columns(2)
-    for colonne, groupe, titre in [(gauche, "region", "région"), (droite, "tranche_age", "tranche d'âge")]:
+    for zone, groupe, titre in [(gauche, "region", "région"), (droite, "tranche_age", "tranche d'âge")]:
         resultat, taux_global = taux_par(enquete, groupe, "est_satisfait")
         resultat = resultat[resultat[groupe] != "Non renseigné"].sort_values("taux")
         fig = px.scatter(resultat, x="taux", y=groupe, error_x=resultat["ic_haut"] - resultat["taux"],
@@ -316,7 +395,12 @@ elif vue == "Expérience et territoires":
         fig.update_traces(marker=dict(size=11))
         fig.update_xaxes(title="% de satisfaits (note 4 ou 5)")
         fig.update_yaxes(title="")
-        colonne.plotly_chart(mise_en_forme(fig), width="stretch")
+        graphique(fig, zone=zone)
+        if len(resultat):
+            hauts = resultat[resultat["ecart"] == "au-dessus"][groupe].tolist()
+            texte = f"La satisfaction globale est de {nombre(taux_global, 1, ' %')}. "
+            texte += f"{', '.join(hauts)} se détache(nt) nettement au-dessus." if hauts else "Aucun groupe ne se détache nettement."
+            constat(texte, zone)
 
     resultat, taux_global = taux_par(enquete, "nom_service", "est_satisfait")
     resultat = resultat.sort_values("taux")
@@ -327,7 +411,9 @@ elif vue == "Expérience et territoires":
     fig.update_traces(marker=dict(size=11))
     fig.update_xaxes(title="% de satisfaits (note 4 ou 5)")
     fig.update_yaxes(title="")
-    st.plotly_chart(mise_en_forme(fig, 450), width="stretch")
+    graphique(fig, 450)
+    constat("Les intervalles de tous les services se chevauchent. Aucun service n'est nettement plus ou moins apprécié, "
+            "et la facilité d'utilisation reste le facteur le plus lié à la satisfaction.")
 
     # une ligne par commune pour comparer connectivité et assistance
     par_commune = communes.set_index("commune_id")[["commune", "region", "indice_accessibilite_numerique", "population_estimee"]].copy()
@@ -341,9 +427,13 @@ elif vue == "Expérience et territoires":
                      title=f"Connectivité et tickets pour 100 transactions, {len(par_commune)} communes")
     fig.update_xaxes(title="indice d'accessibilité numérique")
     fig.update_yaxes(title="tickets pour 100 transactions")
-    st.plotly_chart(mise_en_forme(fig, 420), width="stretch")
+    graphique(fig, 420)
+    if len(par_commune) > 5:
+        rho = par_commune["indice_accessibilite_numerique"].corr(par_commune["tickets_pour_100"], method="spearman")
+        constat(f"La corrélation de Spearman entre l'indice et les tickets est de {nombre(rho, 2)}. "
+                "Les communes mieux connectées ont un peu moins de difficultés, sans que la connexion change le niveau d'usage.")
 
-    # tableau récapitulatif, chaque taux recalculé à partir des sommes de la région
+    # chaque taux est recalculé à partir des sommes de la région
     lignes = []
     for region, groupe in transactions[transactions["region"] != "Non renseigné"].groupby("region"):
         tickets_region = tickets[tickets["region"] == region]
@@ -358,28 +448,24 @@ elif vue == "Expérience et territoires":
             "Satisfaction": nombre(rapport((enquete_region["est_satisfait"] == True).sum(), notes), 1, " %"),
             "Réponses": notes,
         })
+    synthese = pd.DataFrame(lignes)
     st.subheader("Synthèse par région")
-    st.dataframe(pd.DataFrame(lignes), hide_index=True, width="stretch")
-
-    constats([
-        "43 % des répondants sont satisfaits. La région Maritime atteint 54 %, les autres restent entre 38 et 43 %.",
-        "Les services et les tranches d'âge ne montrent pas de différence réelle.",
-        "La facilité d'utilisation est le facteur le plus lié à la satisfaction.",
-        "La connectivité n'est pas liée à l'usage, mais les communes mieux connectées ont un peu moins de tickets.",
-    ])
-
-    definitions("""Un usager est satisfait quand il donne 4 ou 5 sur 5. Les notes hors de l'échelle 1 à 5 sont exclues.
-L'enquête n'est pas un tirage au hasard et ne peut pas être reliée aux transactions. Avec environ 12 réponses par commune, la satisfaction se lit par région, service ou âge, pas par commune.
-La connectivité a été mesurée une seule fois par commune, en 2024, 2025 ou 2026. Le lien avec les tickets est une association faible, pas une cause.
-Le filtre de canal ne s'applique qu'aux transactions.""")
+    st.dataframe(synthese, hide_index=True, width="stretch")
+    telecharger(synthese, "synthese_regions.csv", "Télécharger la synthèse par région")
+    precision("L'enquête n'est pas un tirage au hasard et ne se relie pas aux transactions. Avec environ 12 réponses par commune, la satisfaction "
+              "se lit par région, service ou âge. La connectivité a été mesurée une seule fois par commune, en 2024, 2025 ou 2026.")
+    source("enquete_satisfaction, couverture_connectivite, tickets_assistance et transactions_usagers.")
 
 
-# ---------------- Campagnes de sensibilisation ----------------
+# ---------------- 5. campagnes ----------------
 elif vue == "Campagnes de sensibilisation":
     if services or canaux:
         st.info("Les campagnes n'ont ni service ni canal de soumission. Les filtres de service et de canal ne s'appliquent pas à cette vue.")
     valides = campagnes_valides(campagnes)
     exclues = len(campagnes) - len(valides)
+    if len(valides) == 0:
+        st.warning("Aucune campagne valide ne correspond aux filtres choisis.")
+        st.stop()
 
     colonnes = st.columns(4)
     carte_kpi(colonnes[0], "Campagnes valides", nombre(len(valides), 0), f"{exclues} exclue(s)", SARCELLE)
@@ -398,32 +484,109 @@ elif vue == "Campagnes de sensibilisation":
         fig = px.bar(resultat.sort_values("personnes_touchees"), x="personnes_touchees", y=groupe, orientation="h",
                      color_discrete_sequence=[SARCELLE], title=f"Personnes touchées par {titre}")
         fig.update_yaxes(title="")
-        gauche.plotly_chart(mise_en_forme(fig), width="stretch")
+        graphique(fig, zone=gauche)
         fig = px.bar(resultat.sort_values("conversion"), x="conversion", y=groupe, orientation="h",
-                     color_discrete_sequence=[SARCELLE], title=f"Conversion par {titre} (%)")
+                     color_discrete_sequence=[TURQUOISE], title=f"Conversion par {titre} (%)")
         fig.update_yaxes(title="")
         fig.update_xaxes(title="%")
-        milieu.plotly_chart(mise_en_forme(fig), width="stretch")
+        graphique(fig, zone=milieu)
         fig = px.bar(resultat.sort_values("cout"), x="cout", y=groupe, orientation="h",
                      color_discrete_sequence=[ORANGE], title=f"Coût par inscription par {titre} (FCFA)")
         fig.update_yaxes(title="")
         fig.update_xaxes(title="FCFA")
-        droite.plotly_chart(mise_en_forme(fig), width="stretch")
+        graphique(fig, zone=droite)
+        meilleur = resultat.sort_values("conversion").iloc[-1]
+        cher = resultat.sort_values("cout").iloc[-1]
+        constat(f"Par {titre}, {meilleur[groupe]} convertit le mieux ({nombre(meilleur['conversion'], 1, ' %')}) et "
+                f"{cher[groupe]} coûte le plus cher ({nombre(cher['cout'], 0, ' FCFA')} par inscription).")
 
     if exclues:
         st.caption(f"{exclues} campagne(s) exclue(s) faute de budget ou de nombre de personnes touchées valide.")
         st.dataframe(campagnes[~campagnes.index.isin(valides.index)][["campagne_id", "date_debut", "region", "canal_diffusion", "theme", "budget_fcfa", "personnes_touchees"]],
                      hide_index=True, width="stretch")
+    vigilance("Après une campagne, les transactions de la commune augmentent un peu, mais l'écart n'est pas significatif. "
+              "On ne peut pas attribuer une hausse d'usage aux campagnes, faute de groupe témoin.")
+    precision("La conversion et le coût sont calculés à partir des sommes, pas en moyenne des campagnes. La colonne de conversion mélange clics et inscriptions.")
+    source("campagnes_sensibilisation, transactions_usagers pour la comparaison avant et après.")
 
-    constats([
-        "Les campagnes convertissent 8,3 % des personnes touchées.",
-        "Le thème Accompagnement usagers convertit le mieux, 11,1 %, et le paiement en ligne le moins, 6,6 %.",
-        "La radio est le canal le plus cher, environ 3 400 FCFA par inscription contre 2 300 FCFA pour le SMS, le terrain et la télévision.",
-        "La hausse des transactions après une campagne n'est pas significative, on ne peut pas conclure à un effet.",
-    ])
 
-    definitions("""La conversion est la somme des clics ou inscriptions divisée par la somme des personnes touchées. Le coût par inscription est la somme des budgets divisée par la somme des clics ou inscriptions. Ce ne sont pas des moyennes de taux par campagne.
-Les campagnes sans budget ou avec un nombre de personnes touchées invalide sont exclues des deux côtés du calcul.
-La colonne de conversion mélange clics et inscriptions. Une conversion ne prouve pas que la campagne a fait augmenter l'usage, faute de groupe de comparaison.""")
+# ---------------- 6. recommandations ----------------
+elif vue == "Recommandations":
+    st.markdown("Cinq priorités d'action, classées de la plus urgente à la moins urgente. Elles s'appuient sur les analyses de toute la période, sans filtre, "
+                "et restent à valider avec les directions concernées. Les cibles sont des propositions.")
+    priorites = [
+        ("Revoir les délais cibles", "direction du numérique et responsables de services", SARCELLE,
+         "Tous les dossiers sont traités en quatre jours environ, alors que quatre services promettent un jour. Seules 38 % des démarches respectent leur cible.",
+         "Fixer des cibles à partir du délai observé et accélérer d'abord les paiements et la prise de rendez-vous.", "60 % des démarches dans le délai"),
+        ("Créer une file d'urgence pour l'assistance", "équipe d'assistance", ORANGE,
+         "Un ticket critique attend vingt jours, comme un ticket faible, et 16 % des tickets attendent encore.",
+         "Traiter à part les tickets critiques et suivre chaque mois leur délai de résolution.", "tickets critiques résolus en 3 jours"),
+        ("Appuyer les structures STR014 et STR035", "tutelle des deux structures", TURQUOISE,
+         "Elles terminent à peine une démarche sur deux, contre 65,6 % en moyenne, et STR014 rejette plus que les autres.",
+         "Analyser leurs rejets et abandons, puis renforcer le personnel et l'organisation.", "65 % de démarches terminées"),
+        ("Simplifier les parcours", "équipes en charge des services", OR,
+         "La satisfaction n'est que de 43 % et la facilité d'utilisation est le facteur qui lui est le plus lié.",
+         "Commencer par la prise de rendez-vous, la plus abandonnée, et par les paiements, en testant les parcours avec des usagers.", "50 % d'usagers satisfaits"),
+        ("Réorienter la sensibilisation", "équipe communication", VIOLET,
+         "Le thème Accompagnement usagers convertit le mieux et la radio coûte le plus cher. Les communes peu connectées ont plus de tickets.",
+         "Privilégier l'accompagnement de proximité dans les communes peu connectées, réduire la radio et prévoir des communes témoins.", "10 % de conversion"),
+    ]
+    for i, (titre, pilote, couleur, base, action, cible) in enumerate(priorites, 1):
+        teinte = ENCRE if couleur == OR else "white"
+        st.markdown(f"""<div class="priorite" style="border-left-color:{couleur}">
+<span class="badge" style="background:{couleur};color:{teinte}">PRIORITÉ {i}</span><span class="titre">{titre}</span>
+<div class="pilote">Pilote · {pilote}</div>
+<p><strong>Constat.</strong> {base}</p>
+<p><strong>Action.</strong> {action}</p>
+<p><strong>Cible proposée.</strong> {cible}</p></div>""", unsafe_allow_html=True)
+    precision("Ces recommandations décrivent des associations observées dans des données fictives. Elles ne prouvent pas de lien de cause à effet.")
+    source("notebooks/analyses.ipynb, synthèse et priorités.")
+
+
+# ---------------- 7. méthodologie ----------------
+elif vue == "Méthodologie":
+    st.subheader("Sources")
+    st.markdown("""| Fichier | Lignes après nettoyage | Une ligne correspond à |
+|---|---:|---|
+| transactions_usagers | 4 200 | une démarche |
+| tickets_assistance | 1 450 | un ticket d'assistance |
+| enquete_satisfaction | 1 250 | une réponse à l'enquête |
+| campagnes_sensibilisation | 90 | une campagne |
+| catalogue_services_numeriques | 12 | un service |
+| structures_publiques | 50 | une structure |
+| referentiel_territorial et couverture_connectivite | 100 | une commune |""")
+    st.subheader("Les huit indicateurs")
+    st.markdown("""| Indicateur | Formule |
+|---|---|
+| Part des canaux numériques | transactions Web, Mobile ou USSD / transactions |
+| Transactions pour 100 000 habitants | transactions / population estimée × 100 000 |
+| Taux d'aboutissement | transactions terminées / transactions |
+| Respect du délai cible | terminées dans le délai / terminées dont le délai est connu |
+| Tickets pour 100 transactions | tickets / transactions × 100 |
+| Délai médian de résolution | médiane des jours entre ouverture et clôture des tickets clôturés |
+| Taux de satisfaction | réponses notées 4 ou 5 / réponses avec une note valide |
+| Taux de conversion des campagnes | somme des inscriptions / somme des personnes touchées |""")
+    precision("Chaque taux est le rapport de deux sommes, jamais une moyenne de taux. Les fiches complètes sont dans docs/fiches_kpi.md.")
+    st.subheader("Principales corrections")
+    st.markdown("""1. 18 lignes en double retirées des transactions.
+2. Libellés harmonisés pour les canaux, statuts, catégories de tickets et réponses de l'enquête.
+3. Délais négatifs, notes hors échelle et personnes touchées négatives mis à vide et signalés, sans imputation.
+4. Délai des tickets recalculé à partir des dates, car la colonne notée en heures contient des jours.
+5. Les 34 étapes sont consignées dans docs/journal_transformations.csv et les fichiers bruts ne sont pas modifiés.""")
+    st.subheader("Limites")
+    st.markdown("""1. Les données sont fictives et ne sont pas des statistiques officielles.
+2. L'identifiant usager n'est pas fiable, l'enquête ne peut pas être reliée aux transactions.
+3. La commune d'une transaction est celle de l'usager, pas celle de la structure.
+4. La connectivité a été mesurée une seule fois par commune, à des années différentes.
+5. Décembre 2026 est incomplet et sort des courbes.
+6. Sans groupe témoin, l'effet des campagnes ne peut pas être prouvé.
+7. Les liens observés sont des associations et non des causes.""")
+    st.subheader("Reproduire les résultats")
+    st.code("""python src/nettoyage.py
+python src/modele.py
+python src/kpi.py
+python dashboard/controle.py
+streamlit run dashboard/app.py""", language="bash")
+    source("README.md, docs/cadrage.md, docs/modele_donnees.md et docs/fiches_kpi.md.")
 
 st.markdown("""<div class="pied">Togo AI Lab · Test Data Analyst 2026 · réalisé par NEKE Manuella Yayra Adjogan · données fictives, janvier 2025 à décembre 2026</div>""", unsafe_allow_html=True)
