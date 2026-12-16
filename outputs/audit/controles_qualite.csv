@@ -1,4 +1,10 @@
 ﻿fichier;controle;nb_lignes
+referentiel;commune du Golfe à plus de 50 km de Lomé;3
+structures;plus de postes que d'agents;10
+structures;commune inconnue;0
+connectivite;4G manquante;2
+connectivite;débit manquant;2
+connectivite;pourcentage hors 0-100;0
 transactions;doublons exacts;16
 transactions;même id avec contenu différent;4
 transactions;doublons métier (usager, service, date, canal);3
@@ -17,11 +23,8 @@ transactions;décembre 2026;7
 transactions;service inconnu;0
 transactions;structure inconnue;0
 transactions;commune inconnue;0
-structures;postes > effectif;10
-referentiel;Golfe à plus de 50 km de Lomé;3
-connectivite;4G manquante;2
-connectivite;débit manquant;2
 tickets;commune inconnue;5
+tickets;service inconnu;0
 tickets;catégorie 'Connexion';10
 tickets;priorité 'Urgente';5
 tickets;délai négatif;5
@@ -32,7 +35,9 @@ enquete;satisfaction hors 1-5;7
 enquete;facilité hors 1-5;5
 enquete;réponse 'Incertain';6
 enquete;commune manquante;22
+enquete;service inconnu;0
 campagnes;personnes touchées négatives;3
 campagnes;budget manquant;3
 campagnes;interactions > personnes touchées;3
 campagnes;inscriptions > interactions;0
+campagnes;commune inconnue;0

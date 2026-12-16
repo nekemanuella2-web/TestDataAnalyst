@@ -1,73 +1,73 @@
-﻿fichier;variable;type;manquants;taux_manquants_pct;distinct;min;max;modalites
-transactions_usagers;transaction_id;str;0;0.0;4200;TX00001;TX04200;
-transactions_usagers;date_soumission;str;0;0.0;698;2025-01-01;2026-12-01;
-transactions_usagers;usager_id;str;0;0.0;2006;USR00001;USR02399;
-transactions_usagers;service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12
-transactions_usagers;commune_id;str;30;0.71;100;COM001;COM100;
-transactions_usagers;structure_id;str;0;0.0;50;STR001;STR050;
-transactions_usagers;canal;str;0;0.0;5;Guichet assisté;web;Guichet assisté | Mobile | USSD | Web | web
-transactions_usagers;statut_transaction;str;0;0.0;5;Abandonnée;Terminée;Abandonnée | En cours | Rejetée | Terminee | Terminée
-transactions_usagers;delai_traitement_jours;float64;352;8.35;23;-2.0;23.0;
-transactions_usagers;montant_paye_fcfa;int64;0;0.0;7;0;10000;0 | 1000 | 10000 | 1500 | 2500 | 500 | 5000
-transactions_usagers;tentatives_soumission;int64;0;0.0;6;0;5;0 | 1 | 2 | 3 | 4 | 5
-transactions_usagers;assistance_requise;str;0;0.0;2;Non;Oui;Non | Oui
-catalogue_services_numeriques;service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12
-catalogue_services_numeriques;nom_service;str;0;0.0;12;Demande d'acte de naissance;Suivi de dossier administratif;Demande d'acte de naissance | Demande d'attestation fiscale | Demande d'autorisation commerciale | Demande de casier judiciaire | Demande de certificat de résidence | Demande de document foncier | Inscription à un service public | Paiement de frais administratifs | Paiement de taxe locale | Prise de rendez-vous administratif | Réclamation citoyenne | Suivi de dossier administratif
-catalogue_services_numeriques;domaine;str;0;0.0;8;Administration générale;État civil;Administration générale | Administration territoriale | Commerce | Finances | Foncier | Justice | Relation usager | État civil
-catalogue_services_numeriques;type_service;str;0;0.0;8;Autorisation;Suivi;Autorisation | Document administratif | Démarche administrative | Inscription | Paiement | Rendez-vous | Réclamation | Suivi
-catalogue_services_numeriques;delai_cible_jours;int64;0;0.0;6;1;7;1 | 2 | 3 | 4 | 5 | 7
-catalogue_services_numeriques;disponible_mobile;str;0;0.0;2;Non;Oui;Non | Oui
-catalogue_services_numeriques;date_lancement;str;0;0.0;12;2021-01-16;2025-02-05;2021-01-16 | 2021-03-03 | 2021-06-26 | 2021-08-01 | 2021-08-13 | 2021-10-14 | 2022-05-23 | 2022-06-18 | 2023-01-26 | 2023-04-20 | 2024-07-05 | 2025-02-05
-catalogue_services_numeriques;niveau_priorite;str;0;0.0;3;Critique;Élevé;Critique | Standard | Élevé
-structures_publiques;structure_id;str;0;0.0;50;STR001;STR050;
-structures_publiques;nom_structure;str;0;0.0;50;Centre administratif 01;Centre administratif 50;
-structures_publiques;type_structure;str;0;0.0;4;Centre de services;Préfecture;Centre de services | Direction régionale | Mairie | Préfecture
-structures_publiques;commune_id;str;0;0.0;50;COM003;COM100;
-structures_publiques;effectif_total;int64;0;0.0;30;4;44;
-structures_publiques;postes_numeriques;int64;0;0.0;19;2;21;
-structures_publiques;statut;str;0;0.0;3;En travaux;Partiellement opérationnelle;En travaux | Opérationnelle | Partiellement opérationnelle
-structures_publiques;date_mise_service;str;0;0.0;50;2019-01-16;2024-12-31;
-referentiel_territorial;commune_id;str;0;0.0;100;COM001;COM100;
-referentiel_territorial;commune;str;0;0.0;100;Amou-1;Zio-3;
-referentiel_territorial;prefecture;str;0;0.0;26;Amou;Zio;
-referentiel_territorial;region;str;0;0.0;5;Centrale;Savanes;Centrale | Kara | Maritime | Plateaux | Savanes
-referentiel_territorial;population_estimee;int64;0;0.0;100;19405;179368;
-referentiel_territorial;taux_urbanisation_pct;float64;0;0.0;93;8.3;87.4;
-referentiel_territorial;distance_lome_km;float64;0;0.0;99;0.9;615.9;
-couverture_connectivite;commune_id;str;0;0.0;100;COM001;COM100;
-couverture_connectivite;couverture_4g_pct;float64;2;2.0;93;14.3;99.0;
-couverture_connectivite;couverture_internet_fixe_pct;float64;0;0.0;91;0.0;35.7;
-couverture_connectivite;debit_median_mbps;float64;2;2.0;69;0.2;14.2;
-couverture_connectivite;indice_accessibilite_numerique;float64;0;0.0;98;0.0;80.5;
-couverture_connectivite;annee_mesure;int64;0;0.0;3;2024;2026;2024 | 2025 | 2026
-tickets_assistance;ticket_id;str;0;0.0;1450;TKT00001;TKT01450;
-tickets_assistance;date_ouverture;str;0;0.0;607;2025-01-01;2026-12-01;
-tickets_assistance;date_cloture;str;227;15.66;591;2025-01-10;2027-01-21;
-tickets_assistance;commune_id;str;0;0.0;101;COM001;COMMUNE_INCONNUE;
-tickets_assistance;service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12
-tickets_assistance;categorie_ticket;str;0;0.0;8;Autre;Problème de connexion;Autre | Compte usager | Connexion | Difficulté de navigation | Document non généré | Dossier bloqué | Erreur de paiement | Problème de connexion
-tickets_assistance;priorite;str;0;0.0;5;Critique;Urgente;Critique | Faible | Haute | Moyenne | Urgente
-tickets_assistance;statut_ticket;str;0;0.0;4;En attente;Résolu;En attente | Escaladé | Fermé sans résolution | Résolu
-tickets_assistance;delai_resolution_heures;float64;227;15.66;502;-5.0;99.9;
-tickets_assistance;canal_reception;str;0;0.0;4;Email;Téléphone;Email | Formulaire web | Guichet | Téléphone
-tickets_assistance;note_resolution;float64;421;29.03;5;1.0;5.0;1.0 | 2.0 | 3.0 | 4.0 | 5.0
-enquete_satisfaction;reponse_id;str;0;0.0;1250;REP00001;REP01250;
-enquete_satisfaction;date_reponse;str;0;0.0;588;2025-01-01;2026-11-30;
-enquete_satisfaction;usager_id;str;0;0.0;985;USR00001;USR02397;
-enquete_satisfaction;commune_id;str;22;1.76;100;COM001;COM100;
-enquete_satisfaction;service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12
-enquete_satisfaction;facilite_utilisation;int64;0;0.0;6;0;5;0 | 1 | 2 | 3 | 4 | 5
-enquete_satisfaction;satisfaction_globale;int64;0;0.0;6;1;7;1 | 2 | 3 | 4 | 5 | 7
-enquete_satisfaction;recommanderait_service;str;0;0.0;4;Incertain;Oui;Incertain | Ne sait pas | Non | Oui
-enquete_satisfaction;commentaire_court;str;206;16.48;5;Bonne expérience;Rapide et pratique;Bonne expérience | Difficulté de connexion | Délai trop long | Interface à améliorer | Rapide et pratique
-enquete_satisfaction;tranche_age;str;0;0.0;5;18-25;Plus de 60;18-25 | 26-35 | 36-45 | 46-60 | Plus de 60
-campagnes_sensibilisation;campagne_id;str;0;0.0;90;CMP001;CMP090;
-campagnes_sensibilisation;date_debut;str;0;0.0;83;2025-01-06;2026-11-27;
-campagnes_sensibilisation;commune_id;str;0;0.0;62;COM001;COM100;
-campagnes_sensibilisation;theme;str;0;0.0;5;Accompagnement usagers;Sécurité numérique;Accompagnement usagers | Création de compte | Paiement en ligne | Sensibilisation e-services | Sécurité numérique
-campagnes_sensibilisation;canal_diffusion;str;0;0.0;5;Radio;Télévision;Radio | Réseaux sociaux | SMS | Sensibilisation terrain | Télévision
-campagnes_sensibilisation;budget_fcfa;float64;3;3.33;87;101592.0;4462983.0;
-campagnes_sensibilisation;personnes_touchees;int64;0;0.0;87;-100;17365;
-campagnes_sensibilisation;interactions;int64;0;0.0;90;79;6252;
-campagnes_sensibilisation;clics_ou_inscriptions;int64;0;0.0;89;15;3073;
-campagnes_sensibilisation;organisateur;str;0;0.0;4;Administration partenaire;Togo AI Lab;Administration partenaire | Collectivité locale | Prestataire | Togo AI Lab
+﻿variable;type;manquants;taux_manquants_pct;distinct;min;max;modalites;fichier
+commune_id;str;0;0.0;100;COM001;COM100;;referentiel_territorial
+commune;str;0;0.0;100;Amou-1;Zio-3;;referentiel_territorial
+prefecture;str;0;0.0;26;Amou;Zio;;referentiel_territorial
+region;str;0;0.0;5;Centrale;Savanes;Centrale | Kara | Maritime | Plateaux | Savanes;referentiel_territorial
+population_estimee;int64;0;0.0;100;19405;179368;;referentiel_territorial
+taux_urbanisation_pct;float64;0;0.0;93;8.3;87.4;;referentiel_territorial
+distance_lome_km;float64;0;0.0;99;0.9;615.9;;referentiel_territorial
+service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12;catalogue_services_numeriques
+nom_service;str;0;0.0;12;Demande d'acte de naissance;Suivi de dossier administratif;Demande d'acte de naissance | Demande d'attestation fiscale | Demande d'autorisation commerciale | Demande de casier judiciaire | Demande de certificat de résidence | Demande de document foncier | Inscription à un service public | Paiement de frais administratifs | Paiement de taxe locale | Prise de rendez-vous administratif | Réclamation citoyenne | Suivi de dossier administratif;catalogue_services_numeriques
+domaine;str;0;0.0;8;Administration générale;État civil;Administration générale | Administration territoriale | Commerce | Finances | Foncier | Justice | Relation usager | État civil;catalogue_services_numeriques
+type_service;str;0;0.0;8;Autorisation;Suivi;Autorisation | Document administratif | Démarche administrative | Inscription | Paiement | Rendez-vous | Réclamation | Suivi;catalogue_services_numeriques
+delai_cible_jours;int64;0;0.0;6;1;7;1 | 2 | 3 | 4 | 5 | 7;catalogue_services_numeriques
+disponible_mobile;str;0;0.0;2;Non;Oui;Non | Oui;catalogue_services_numeriques
+date_lancement;str;0;0.0;12;2021-01-16;2025-02-05;2021-01-16 | 2021-03-03 | 2021-06-26 | 2021-08-01 | 2021-08-13 | 2021-10-14 | 2022-05-23 | 2022-06-18 | 2023-01-26 | 2023-04-20 | 2024-07-05 | 2025-02-05;catalogue_services_numeriques
+niveau_priorite;str;0;0.0;3;Critique;Élevé;Critique | Standard | Élevé;catalogue_services_numeriques
+structure_id;str;0;0.0;50;STR001;STR050;;structures_publiques
+nom_structure;str;0;0.0;50;Centre administratif 01;Centre administratif 50;;structures_publiques
+type_structure;str;0;0.0;4;Centre de services;Préfecture;Centre de services | Direction régionale | Mairie | Préfecture;structures_publiques
+commune_id;str;0;0.0;50;COM003;COM100;;structures_publiques
+effectif_total;int64;0;0.0;30;4;44;;structures_publiques
+postes_numeriques;int64;0;0.0;19;2;21;;structures_publiques
+statut;str;0;0.0;3;En travaux;Partiellement opérationnelle;En travaux | Opérationnelle | Partiellement opérationnelle;structures_publiques
+date_mise_service;str;0;0.0;50;2019-01-16;2024-12-31;;structures_publiques
+commune_id;str;0;0.0;100;COM001;COM100;;couverture_connectivite
+couverture_4g_pct;float64;2;2.0;93;14.3;99.0;;couverture_connectivite
+couverture_internet_fixe_pct;float64;0;0.0;91;0.0;35.7;;couverture_connectivite
+debit_median_mbps;float64;2;2.0;69;0.2;14.2;;couverture_connectivite
+indice_accessibilite_numerique;float64;0;0.0;98;0.0;80.5;;couverture_connectivite
+annee_mesure;int64;0;0.0;3;2024;2026;2024 | 2025 | 2026;couverture_connectivite
+transaction_id;str;0;0.0;4200;TX00001;TX04200;;transactions_usagers
+date_soumission;str;0;0.0;698;2025-01-01;2026-12-01;;transactions_usagers
+usager_id;str;0;0.0;2006;USR00001;USR02399;;transactions_usagers
+service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12;transactions_usagers
+commune_id;str;30;0.71;100;COM001;COM100;;transactions_usagers
+structure_id;str;0;0.0;50;STR001;STR050;;transactions_usagers
+canal;str;0;0.0;5;Guichet assisté;web;Guichet assisté | Mobile | USSD | Web | web;transactions_usagers
+statut_transaction;str;0;0.0;5;Abandonnée;Terminée;Abandonnée | En cours | Rejetée | Terminee | Terminée;transactions_usagers
+delai_traitement_jours;float64;352;8.35;23;-2.0;23.0;;transactions_usagers
+montant_paye_fcfa;int64;0;0.0;7;0;10000;0 | 1000 | 10000 | 1500 | 2500 | 500 | 5000;transactions_usagers
+tentatives_soumission;int64;0;0.0;6;0;5;0 | 1 | 2 | 3 | 4 | 5;transactions_usagers
+assistance_requise;str;0;0.0;2;Non;Oui;Non | Oui;transactions_usagers
+ticket_id;str;0;0.0;1450;TKT00001;TKT01450;;tickets_assistance
+date_ouverture;str;0;0.0;607;2025-01-01;2026-12-01;;tickets_assistance
+date_cloture;str;227;15.66;591;2025-01-10;2027-01-21;;tickets_assistance
+commune_id;str;0;0.0;101;COM001;COMMUNE_INCONNUE;;tickets_assistance
+service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12;tickets_assistance
+categorie_ticket;str;0;0.0;8;Autre;Problème de connexion;Autre | Compte usager | Connexion | Difficulté de navigation | Document non généré | Dossier bloqué | Erreur de paiement | Problème de connexion;tickets_assistance
+priorite;str;0;0.0;5;Critique;Urgente;Critique | Faible | Haute | Moyenne | Urgente;tickets_assistance
+statut_ticket;str;0;0.0;4;En attente;Résolu;En attente | Escaladé | Fermé sans résolution | Résolu;tickets_assistance
+delai_resolution_heures;float64;227;15.66;502;-5.0;99.9;;tickets_assistance
+canal_reception;str;0;0.0;4;Email;Téléphone;Email | Formulaire web | Guichet | Téléphone;tickets_assistance
+note_resolution;float64;421;29.03;5;1.0;5.0;1.0 | 2.0 | 3.0 | 4.0 | 5.0;tickets_assistance
+reponse_id;str;0;0.0;1250;REP00001;REP01250;;enquete_satisfaction
+date_reponse;str;0;0.0;588;2025-01-01;2026-11-30;;enquete_satisfaction
+usager_id;str;0;0.0;985;USR00001;USR02397;;enquete_satisfaction
+commune_id;str;22;1.76;100;COM001;COM100;;enquete_satisfaction
+service_id;str;0;0.0;12;SVC01;SVC12;SVC01 | SVC02 | SVC03 | SVC04 | SVC05 | SVC06 | SVC07 | SVC08 | SVC09 | SVC10 | SVC11 | SVC12;enquete_satisfaction
+facilite_utilisation;int64;0;0.0;6;0;5;0 | 1 | 2 | 3 | 4 | 5;enquete_satisfaction
+satisfaction_globale;int64;0;0.0;6;1;7;1 | 2 | 3 | 4 | 5 | 7;enquete_satisfaction
+recommanderait_service;str;0;0.0;4;Incertain;Oui;Incertain | Ne sait pas | Non | Oui;enquete_satisfaction
+commentaire_court;str;206;16.48;5;Bonne expérience;Rapide et pratique;Bonne expérience | Difficulté de connexion | Délai trop long | Interface à améliorer | Rapide et pratique;enquete_satisfaction
+tranche_age;str;0;0.0;5;18-25;Plus de 60;18-25 | 26-35 | 36-45 | 46-60 | Plus de 60;enquete_satisfaction
+campagne_id;str;0;0.0;90;CMP001;CMP090;;campagnes_sensibilisation
+date_debut;str;0;0.0;83;2025-01-06;2026-11-27;;campagnes_sensibilisation
+commune_id;str;0;0.0;62;COM001;COM100;;campagnes_sensibilisation
+theme;str;0;0.0;5;Accompagnement usagers;Sécurité numérique;Accompagnement usagers | Création de compte | Paiement en ligne | Sensibilisation e-services | Sécurité numérique;campagnes_sensibilisation
+canal_diffusion;str;0;0.0;5;Radio;Télévision;Radio | Réseaux sociaux | SMS | Sensibilisation terrain | Télévision;campagnes_sensibilisation
+budget_fcfa;float64;3;3.33;87;101592.0;4462983.0;;campagnes_sensibilisation
+personnes_touchees;int64;0;0.0;87;-100;17365;;campagnes_sensibilisation
+interactions;int64;0;0.0;90;79;6252;;campagnes_sensibilisation
+clics_ou_inscriptions;int64;0;0.0;89;15;3073;;campagnes_sensibilisation
+organisateur;str;0;0.0;4;Administration partenaire;Togo AI Lab;Administration partenaire | Collectivité locale | Prestataire | Togo AI Lab;campagnes_sensibilisation
