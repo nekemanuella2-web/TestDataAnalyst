@@ -58,7 +58,7 @@ pip install -r requirements.txt
 
 ## Reproduction
 
-Depuis la racine du projet, lancer d'abord le nettoyage, puis le contrôle du modèle, le calcul des KPI, puis les notebooks d'exploration et d'analyses.
+Depuis la racine du projet, lancer d'abord le nettoyage, puis le contrôle du modèle, le calcul des KPI et enfin les notebooks d'exploration et d'analyses.
 
 ```bash
 python src/nettoyage.py
