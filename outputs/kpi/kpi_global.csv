@@ -1,13 +1,9 @@
 ﻿indicateur;dimension;valeur;unite;numerateur;denominateur
-Volume de transactions;Adoption;182.0;transactions par mois;4193.0;23.0
 Part des canaux numériques;Adoption;78.0;%;3276.0;4200.0
 Transactions pour 100 000 habitants;Adoption;42.0;pour 100 000 habitants;4200.0;10000957.0
 Taux d'aboutissement;Qualité de service;65.6;%;2754.0;4200.0
-Taux de rejet;Qualité de service;11.7;%;490.0;4200.0
-Taux d'abandon;Qualité de service;6.9;%;288.0;4200.0
 Respect du délai cible;Qualité de service;38.2;%;1050.0;2749.0
 Tickets pour 100 transactions;Assistance;34.5;pour 100 transactions;1450.0;4200.0
 Délai médian de résolution;Assistance;21.0;jours;;1223.0
 Taux de satisfaction;Expérience;43.0;%;534.0;1243.0
 Taux de conversion des campagnes;Sensibilisation;8.3;%;70099.0;847149.0
-Coût par inscription;Sensibilisation;2548.0;FCFA;178592403.0;70099.0

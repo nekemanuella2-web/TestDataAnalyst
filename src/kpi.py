@@ -78,22 +78,17 @@ def kpi_campagnes(groupe):
 nb_transactions = len(transactions)
 nb_tickets = len(tickets)
 population = communes["population_estimee"].sum()
-mois_complets = transactions[transactions["mois_complet"]]
 tickets_clotures = tickets[tickets["est_cloture"]]
 
 globales = [
-    ["Volume de transactions", "Adoption", round(len(mois_complets) / mois_complets["mois"].nunique(), 0), "transactions par mois", len(mois_complets), mois_complets["mois"].nunique()],
     ["Part des canaux numériques", "Adoption", taux(transactions["numerique"].sum(), nb_transactions), "%", transactions["numerique"].sum(), nb_transactions],
     ["Transactions pour 100 000 habitants", "Adoption", taux(nb_transactions, population, 100000), "pour 100 000 habitants", nb_transactions, population],
     ["Taux d'aboutissement", "Qualité de service", taux(transactions["terminee"].sum(), nb_transactions), "%", transactions["terminee"].sum(), nb_transactions],
-    ["Taux de rejet", "Qualité de service", taux(transactions["rejetee"].sum(), nb_transactions), "%", transactions["rejetee"].sum(), nb_transactions],
-    ["Taux d'abandon", "Qualité de service", taux(transactions["abandonnee"].sum(), nb_transactions), "%", transactions["abandonnee"].sum(), nb_transactions],
     ["Respect du délai cible", "Qualité de service", taux(transactions["dans_le_delai"].sum(), transactions["delai_connu"].sum()), "%", transactions["dans_le_delai"].sum(), transactions["delai_connu"].sum()],
     ["Tickets pour 100 transactions", "Assistance", taux(nb_tickets, nb_transactions), "pour 100 transactions", nb_tickets, nb_transactions],
     ["Délai médian de résolution", "Assistance", tickets_clotures["delai_resolution_jours"].median(), "jours", None, len(tickets_clotures)],
     ["Taux de satisfaction", "Expérience", taux(enquete["satisfait"].sum(), enquete["note_valide"].sum()), "%", enquete["satisfait"].sum(), enquete["note_valide"].sum()],
     ["Taux de conversion des campagnes", "Sensibilisation", taux(campagnes_valides["clics_ou_inscriptions"].sum(), campagnes_valides["personnes_touchees"].sum()), "%", campagnes_valides["clics_ou_inscriptions"].sum(), campagnes_valides["personnes_touchees"].sum()],
-    ["Coût par inscription", "Sensibilisation", round(campagnes_valides["budget_fcfa"].sum() / campagnes_valides["clics_ou_inscriptions"].sum(), 0), "FCFA", campagnes_valides["budget_fcfa"].sum(), campagnes_valides["clics_ou_inscriptions"].sum()],
 ]
 globales = pd.DataFrame(globales, columns=["indicateur", "dimension", "valeur", "unite", "numerateur", "denominateur"])
 globales.to_csv(OUT + "kpi_global.csv", sep=";", index=False, encoding="utf-8-sig")
