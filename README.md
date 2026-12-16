@@ -83,7 +83,7 @@ streamlit run dashboard/app.py
 
 L'application s'ouvre dans le navigateur à l'adresse http://localhost:8501. Elle propose sept vues, Vue exécutive, Adoption, Qualité de service, Expérience et territoires, Campagnes, Recommandations et Méthodologie, avec des filtres de période, région, service et canal.
 La commande python dashboard/controle.py vérifie que, sans filtre, les KPI du tableau de bord sont égaux à ceux de outputs/kpi/kpi_global.csv.
-La version en ligne est hébergée sur Streamlit Cloud à partir de dashboard/app.py, avec les dépendances de dashboard/requirements.txt.
+La version en ligne est accessible à l'adresse https://togo-num.streamlit.app/. Elle est hébergée sur Streamlit Cloud à partir de dashboard/app.py, avec les dépendances de dashboard/requirements.txt.
 
 ## Livrables
 
@@ -95,6 +95,6 @@ La version en ligne est hébergée sur Streamlit Cloud à partir de dashboard/ap
 | 4.4 Modélisation | src/modele.py, docs/modele_donnees.md, outputs/modele |
 | 4.5 KPI | src/kpi.py, docs/fiches_kpi.md, outputs/kpi |
 | 4.6 Analyses approfondies | notebooks/analyses.ipynb, outputs/analyses, outputs/figures |
-| 4.7 Tableau de bord | dashboard/app.py, dashboard/calculs.py, dashboard/controle.py |
+| 4.7 Tableau de bord | https://togo-num.streamlit.app/, dashboard/app.py, dashboard/calculs.py, dashboard/controle.py |
 | 4.8 Présentation | presentation/restitution.pptx, sept diapositives au format 16:9 |
 | 5 Note de synthèse | note_synthese/note_synthese.docx et note_synthese/note_synthese.pdf |
