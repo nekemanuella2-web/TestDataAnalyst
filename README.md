@@ -85,6 +85,14 @@ streamlit run dashboard/app.py
 L'application s'ouvre dans le navigateur à l'adresse http://localhost:8501. Elle propose cinq vues et des filtres de période, région, service et canal.
 La commande python dashboard/controle.py vérifie que, sans filtre, les KPI du tableau de bord sont égaux à ceux de outputs/kpi/kpi_global.csv.
 
+## Présentation
+
+```bash
+python src/presentation.py
+```
+
+Le script construit presentation/restitution.pptx, sept diapositives au format 16:9, et ses figures dans presentation/figures. Tous les chiffres sont lus dans outputs/kpi, outputs/analyses et data/processed, il faut donc lancer les étapes précédentes avant.
+
 ## Livrables
 
 _À compléter au fil des étapes._
